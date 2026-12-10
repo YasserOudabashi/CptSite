@@ -691,6 +691,26 @@
       "passes": true,
       "notes": "",
       "fase": 6
+    },
+    {
+      "id": "US-040",
+      "title": "Calendario unico della scuola (comunicazione scuola–allievi)",
+      "fase": 7,
+      "priority": 40,
+      "passes": false,
+      "notes": "Dal tema 11 della seconda Assemblea (10.12.2026), spostato da tema a funzione del sito.",
+      "description": "As a student or teacher, I want one calendar with all school events (assemblee, GA, Eco Comitato, tornei, eventi della scuola) announced in advance, so that I know what is happening and when without missing anything.",
+      "acceptanceCriteria": [
+        "Pagina /calendario visibile a tutti gli utenti registrati: eventi in ordine di data, vista mese e vista elenco",
+        "Gli eventi GA (giorni GA, finestre di iscrizione), le partite/tornei e le riunioni compaiono automaticamente dai dati già presenti nel sito",
+        "Resp. sito e ruoli abilitati (permesso calendar.manage, assegnabile dalla pagina ruoli) possono aggiungere, modificare e cancellare eventi: titolo, data e ora, luogo, descrizione, categoria (assemblea, GA, Eco Comitato, torneo, scuola)",
+        "Ogni evento mostra quando è stato annunciato; avviso se un evento viene inserito con meno di 7 giorni di preavviso (soglia configurabile)",
+        "In Home i prossimi 3 eventi",
+        "Esportazione iCal (.ics) del calendario per aggiungerlo al telefono",
+        "Nessuna mail nuova: il sito continua a inviare solo le 3 mail previste",
+        "Test: eventi automatici e manuali, permessi, avviso preavviso, file .ics valido",
+        "Typecheck passes"
+      ]
     }
   ]
 }

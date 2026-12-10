@@ -635,3 +635,20 @@ Non bloccano lo sviluppo (si inseriscono dal sito quando sono note): date GA e b
 - Lettura delle mail ricevute dalle caselle (rimandata): serve davvero?
 - Dove ospitare il sito (Infomaniak non confermato) e tipo di server: deve accettare Docker.
 - Tornei: chi può diventare Responsabile tornei.
+
+### Fase 7 — Comunicazione (aggiunta 10.12.2026)
+
+### US-040: Calendario unico della scuola (comunicazione scuola–allievi)
+
+**Description:** As a student or teacher, I want one calendar with all school events (assemblee, GA, Eco Comitato, tornei, eventi della scuola) announced in advance, so that I know what is happening and when. Origine: tema 11 della seconda Assemblea (10.12.2026), spostato da tema a funzione del sito.
+
+**Acceptance Criteria:**
+
+- [ ] Pagina /calendario visibile a tutti gli utenti registrati: eventi in ordine di data, vista mese e vista elenco
+- [ ] Gli eventi GA (giorni GA, finestre di iscrizione), le partite/tornei e le riunioni compaiono automaticamente dai dati già presenti nel sito
+- [ ] Resp. sito e ruoli abilitati (permesso calendar.manage) aggiungono, modificano e cancellano eventi: titolo, data e ora, luogo, descrizione, categoria
+- [ ] Ogni evento mostra quando è stato annunciato; avviso se inserito con meno di 7 giorni di preavviso (soglia configurabile)
+- [ ] In Home i prossimi 3 eventi
+- [ ] Esportazione iCal (.ics)
+- [ ] Nessuna mail nuova (restano solo le 3 mail previste)
+- [ ] Typecheck passes
