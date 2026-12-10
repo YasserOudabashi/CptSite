@@ -27,7 +27,8 @@ async function main() {
   const pg = new EmbeddedPostgres({ databaseDir: DIR, user: 'portale', password: 'portale', port: PORT_DB, persistent: true });
   const fresh = !existsSync(path.join(DIR, 'PG_VERSION'));
   if (fresh) await pg.initialise();
-  await pg.start();
+  // se Postgres è rimasto acceso da un avvio precedente, lo si riusa
+  await pg.start().catch((e) => { if (fresh) throw e; console.log('Postgres già acceso: lo riuso.'); });
   if (fresh) await pg.createDatabase('portale');
 
   process.env.DATABASE_URL = `postgresql://portale:portale@localhost:${PORT_DB}/portale`;

@@ -46,7 +46,7 @@ export function requireCan(action: Action) {
       if (req.accepts(['html', 'json']) === 'json') {
         res.json({ error: 'Non autorizzato' });
       } else {
-        res.send('<!doctype html><html lang="it"><meta charset="utf-8"><title>Non autorizzato</title><h1>Non autorizzato</h1><p>Non hai il permesso di vedere questa pagina.</p>');
+        res.send('<!doctype html><html lang="it"><head><meta charset="utf-8"><title>Non autorizzato</title></head><body><h1>Non autorizzato</h1><p>Non hai il permesso di vedere questa pagina. <a href="/">Torna alla Home</a></p></body></html>');
       }
       return;
     }
