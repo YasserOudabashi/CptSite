@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><title>Demo – Portale CPT Trevano</title>
+<meta name="viewport" content="width=device-width, initial-scale=1"><style>
+:root{color-scheme:light dark;--bg:#f4f6f5;--card:#fff;--ink:#1c2521;--muted:#5c6b64;--line:#d9e0dc;--acc:#0f6b5c;--acc-ink:#fff;--acc-soft:#e3f1ed;--warn:#b54708;--warn-soft:#fef0e6;--ok:#1a7f37;--radius:10px;--shadow:0 1px 2px #0000000f,0 4px 14px #0000000a}
+@media (prefers-color-scheme:dark){:root{--bg:#121816;--card:#1b2320;--ink:#e6ece9;--muted:#9aa9a2;--line:#2e3a35;--acc:#4fc2a8;--acc-ink:#0d1614;--acc-soft:#1d3a33;--warn:#f0a060;--warn-soft:#3a2a1c;--ok:#58c27a;--shadow:none}}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body>header{background:#0f6b5c;color:#fff;box-shadow:var(--shadow)}
+body>header>*{max-width:68rem;margin:0 auto;padding-left:1rem;padding-right:1rem}
+.site-title{margin:0;padding-top:.8rem;font-size:1.2rem}
+.site-title small{font-weight:400;color:#fff;opacity:.85}
+nav.menu{display:flex;flex-wrap:wrap;gap:.35rem;align-items:center;padding-top:.6rem;padding-bottom:.7rem}
+nav.menu a,nav.menu button{color:#fff;text-decoration:none;padding:.3rem .7rem;border-radius:999px;font:inherit;font-size:.92rem;background:#ffffff1f;border:0;cursor:pointer;line-height:1.3}
+nav.menu a:hover,nav.menu button:hover{background:#ffffff40}
+nav.menu form{margin:0 0 0 auto}
+body>main{max-width:68rem;margin:1.5rem auto 3rem;padding:0 1rem}
+h1{font-size:1.65rem;margin:.2rem 0 1rem;line-height:1.25}
+h2{font-size:1.25rem;margin:2rem 0 .7rem}
+h3{font-size:1.05rem;margin:1.4rem 0 .5rem}
+p{margin:.5rem 0 .9rem}
+a{color:var(--acc)}
+small,.muted{color:var(--muted)}
+hr{border:0;border-top:1px solid var(--line);margin:1.5rem 0}
+main>section,main>article,main>form,main>fieldset,main>details,main>.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1rem 1.2rem;margin:0 0 1rem;box-shadow:var(--shadow)}
+fieldset{border:1px solid var(--line);border-radius:var(--radius);padding:.8rem 1rem;margin:0 0 1rem}
+legend{font-weight:600;padding:0 .3rem}
+details>summary{cursor:pointer;font-weight:600}
+label{display:block;margin:.6rem 0 .25rem;font-weight:500}
+label:has(input[type=checkbox]),label:has(input[type=radio]){display:flex;gap:.45rem;align-items:center;font-weight:400}
+input,select,textarea{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:.5rem .65rem;max-width:100%}
+input[type=checkbox],input[type=radio]{width:1.05rem;height:1.05rem;accent-color:var(--acc);padding:0}
+input:not([type=checkbox]):not([type=radio]):not([type=submit]),select{min-width:min(18rem,100%)}
+textarea{width:100%;min-height:6rem}
+input:focus,select:focus,textarea:focus,button:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+button,input[type=submit],.button{display:inline-block;font:inherit;font-weight:600;background:var(--acc);color:var(--acc-ink);border:0;border-radius:8px;padding:.5rem 1rem;cursor:pointer;text-decoration:none;margin:.2rem .3rem .2rem 0}
+button:hover,input[type=submit]:hover,.button:hover{filter:brightness(1.08)}
+button[value=reject],button.secondary,button[name=action][value=save]{background:transparent;color:var(--acc);border:1px solid var(--acc)}
+button:disabled{opacity:.5;cursor:not-allowed}
+form{margin:0 0 1rem}
+form p{margin:.5rem 0}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;margin:0 0 1.2rem;font-size:.95rem;display:block;overflow-x:auto}
+@media (min-width:700px){table{display:table}}
+th,td{padding:.55rem .7rem;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{background:var(--acc-soft);font-weight:600;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+tbody tr:hover td{background:var(--acc-soft)}
+ul,ol{padding-left:1.3rem}
+li{margin:.2rem 0}
+main>p>strong:only-child,.flash{display:block;background:var(--acc-soft);border-left:4px solid var(--acc);padding:.6rem .9rem;border-radius:6px}
+.error,.warning,.avviso{background:var(--warn-soft);border-left:4px solid var(--warn);padding:.6rem .9rem;border-radius:6px}
+code,pre{font-family:ui-monospace,Consolas,monospace;font-size:.9em;background:var(--acc-soft);border-radius:4px;padding:.1rem .3rem}
+img{max-width:100%;height:auto}
+@media (max-width:600px){body>main{margin-top:1rem}h1{font-size:1.4rem}nav.menu form{margin-left:0}th,td{padding:.45rem .5rem}}
+@media print{body{background:#fff;color:#000}body>header,nav,button,form,.noprint{display:none!important}main>*{box-shadow:none!important;border-color:#ccc!important}}
+</style>
+</head><body>
+<style>
+.demo-bar{background:#09332b;color:#fff;font-size:.85rem;padding:.45rem 1rem;display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;justify-content:center}
+.demo-bar select{min-width:0;color:#1c2521;background:#fff;padding:.2rem .4rem;font-size:.85rem}
+.page{display:none}.page.on{display:block}
+.seats{font-weight:700}.seats.low{color:var(--warn)}.seats.full{color:var(--muted);text-decoration:line-through}
+.pill{display:inline-block;font-size:.78rem;padding:.05rem .55rem;border-radius:999px;background:var(--acc-soft);color:var(--acc);font-weight:600}
+.pill.warn{background:var(--warn-soft);color:var(--warn)}
+.grid{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr))}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:.9rem 1rem;box-shadow:var(--shadow)}
+.kpi b{display:block;font-size:1.6rem;color:var(--acc)}
+.bracket{display:flex;gap:1.2rem;overflow-x:auto;padding:.5rem 0}
+.round{display:flex;flex-direction:column;justify-content:space-around;gap:.8rem;min-width:11rem}
+.match{background:var(--card);border:1px solid var(--line);border-radius:8px;overflow:hidden;box-shadow:var(--shadow)}
+.match div{display:flex;justify-content:space-between;padding:.35rem .6rem;border-bottom:1px solid var(--line)}
+.match div:last-child{border-bottom:0}.match .win{font-weight:700;color:var(--acc)}
+.live{animation:pulse 1.5s infinite}@keyframes pulse{50%{opacity:.4}}
+</style>
+<div class="demo-bar">DEMO del sito (dati di esempio) · vedi come:
+  <select id="role" onchange="setRole(this.value)">
+    <option value="allievo">Allievo</option><option value="docente">Docente</option><option value="relatore">Relatore</option>
+    <option value="resp_ga">Responsabile GA</option><option value="resp_tornei">Responsabile tornei</option><option value="resp_sito">Responsabile sito</option><option value="ospite">Non registrato</option>
+  </select></div>
+<header><p class="site-title"><strong>Portale CPT Trevano</strong> <small>· anno scolastico 2026-2027</small></p><nav class="menu" id="menu"></nav></header>
+<main>
+
+<section class="page" id="p-login">
+<h1>Accedi</h1>
+<form onsubmit="setRole('allievo');return false"><label>ID</label><input placeholder="es. abc123@student.edu.ti.ch"><label>Password</label><input type="password"><p><button>Accedi</button></p></form>
+<p><a href="#" onclick="go('registrazione');return false">Registrati</a> · <a href="#">Password dimenticata?</a></p>
+</section>
+
+<section class="page" id="p-registrazione">
+<h1>Registrazione allievi</h1>
+<form onsubmit="return false">
+<p class="muted">Passo 1 di 2: inserisci il tuo ID scolastico e il codice generale che ti ha dato la scuola. Ti arriva per mail un codice personale.</p>
+<label>ID (mail scolastica)</label><input placeholder="abc123@student.edu.ti.ch"><label>Codice generale</label><input placeholder="codice uguale per tutti">
+<p><button>Ricevi il codice personale</button></p></form>
+<form onsubmit="return false"><p class="muted">Passo 2 di 2: codice personale ricevuto per mail e scelta della password.</p>
+<label>Codice personale</label><input placeholder="8 cifre"><label>Password</label><input type="password"><p><button>Attiva l'account</button></p></form>
+<p class="muted">Docenti e relatori entrano solo con un link d'invito personale.</p>
+</section>
+
+<section class="page" id="p-home">
+<h1>Giornate Autogestite 2027</h1>
+<div class="grid">
+<div class="kpi"><small>Data</small><b>21 aprile 2027</b>mercoledì</div>
+<div class="kpi"><small>Iscrizioni</small><b id="kpiState">Aperte a tutti</b>chi arriva prima prende il posto</div>
+<div class="kpi"><small>Le mie attività</small><b>3 / 4</b><a href="#" onclick="go('programma');return false">Il mio programma</a></div>
+</div>
+<section><h2>Come funziona</h2><ul>
+<li>Prima si iscrivono gli organizzatori di attività approvate, poi le iscrizioni si aprono a tutti.</li>
+<li>Ogni blocco puoi scegliere un'attività. I posti liberi si aggiornano in tempo reale.</li>
+<li>Chi non si iscrive viene assegnato a caso nei posti liberi.</li></ul>
+<p><a class="button" href="#" onclick="go('attivita');return false">Vedi le attività</a></p></section>
+</section>
+
+<section class="page" id="p-attivita">
+<h1>Attività GA</h1>
+<form onsubmit="return false"><label>Filtra</label>
+<select><option>Tutti i blocchi</option><option>Blocco 1 · 8:30–10:00</option><option>Blocco 2 · 10:15–11:45</option><option>Blocco 3 · 12:45–14:15</option><option>Blocco 4 · 14:30–16:00</option></select>
+<select><option>Tutti i tipi</option><option>Sport</option><option>Laboratorio</option><option>Gioco</option></select>
+<input placeholder="Cerca per nome"> <label style="display:inline-flex;gap:.4rem;font-weight:400"><input type="checkbox"> solo con posti liberi</label></form>
+<p><span class="pill live">● in tempo reale</span> <span class="muted">i posti cambiano mentre gli altri si iscrivono</span></p>
+<table><thead><tr><th>Attività</th><th>Blocco</th><th>Aula</th><th>Posti liberi</th><th></th></tr></thead><tbody id="actRows"></tbody></table>
+</section>
+
+<section class="page" id="p-programma">
+<h1>Il mio programma – 21 aprile 2027</h1>
+<table><thead><tr><th>Blocco</th><th>Orario</th><th>Attività</th><th>Aula</th></tr></thead><tbody>
+<tr><td>Blocco 1</td><td>8:30–10:00</td><td>Unihockey</td><td>Palestra doppia</td></tr>
+<tr><td>Blocco 2</td><td>10:15–11:45</td><td>Lezione sull'animazione</td><td>344</td></tr>
+<tr><td>Pranzo</td><td>11:45–12:45</td><td class="muted">—</td><td></td></tr>
+<tr><td>Blocco 3</td><td>12:45–14:15</td><td>Macramè / pomeriggio creativo</td><td>124</td></tr>
+<tr><td>Blocco 4</td><td>14:30–16:00</td><td><span class="pill warn">da scegliere</span> altrimenti assegnazione casuale</td><td></td></tr>
+</tbody></table><p><button onclick="window.print()">Stampa il programma</button></p>
+</section>
+
+<section class="page" id="p-proponi">
+<h1>Proponi un'attività</h1>
+<form onsubmit="alert('Proposta inviata: ora la vede il Responsabile GA.');return false">
+<label>Nome dell'attività</label><input placeholder="es. Torneo di scacchi">
+<label>Breve spiegazione</label><textarea placeholder="Cosa si fa e a chi si rivolge"></textarea>
+<label>Blocco di prima scelta</label><select><option>Blocco 1 · 8:30–10:00</option><option>Blocco 2 · 10:15–11:45</option><option>Blocco 3 · 12:45–14:15</option><option>Blocco 4 · 14:30–16:00</option></select>
+<label>Blocco di seconda scelta</label><select><option>Blocco 2 · 10:15–11:45</option><option>Blocco 3 · 12:45–14:15</option></select>
+<label>Durata</label><select><option>1 blocco</option><option>2 blocchi di fila</option></select>
+<label><input type="checkbox"> Si può ripetere due volte (iscritti diversi)</label>
+<label>Partecipanti min / max</label><input type="number" value="5" style="min-width:6rem"> <input type="number" value="20" style="min-width:6rem">
+<label>Aula o spazio preferito</label><select><option>Palestra</option><option>Aula con lavagna</option><option>Aula informatica</option><option>All'aperto</option></select>
+<label>Materiali che ti servono</label><input placeholder="es. proiettore, 10 sedie, palloni">
+<p><button>Invia la proposta</button></p></form>
+</section>
+
+<section class="page" id="p-approvazione">
+<h1>Approvazione attività</h1>
+<p class="muted">Carico per blocco: B1 6 · B2 9 · B3 4 · B4 2 — scegli i blocchi per bilanciare.</p>
+<section><h2>Scacchi a squadre <span class="pill">proposta</span></h2>
+<p>Proposta da un allievo (I3BB) · 1ª scelta Blocco 2, 2ª scelta Blocco 3 · 8–16 partecipanti · Materiali: 8 scacchiere</p>
+<form onsubmit="return false"><label>Blocco definitivo</label><select><option>Blocco 3 · 12:45–14:15</option><option>Blocco 2</option></select><label>Aula</label><select><option>413</option><option>124</option></select>
+<p><button>Approva</button> <button value="save">Salva modifiche</button> <input placeholder="Motivo del rifiuto" style="min-width:12rem"> <button value="reject">Rifiuta</button></p></form></section>
+<p><a class="button" href="#">Scarica materiali (CSV)</a></p>
+</section>
+
+<section class="page" id="p-gestione">
+<h1>Gestione GA</h1>
+<div class="grid"><div class="kpi"><small>Attività approvate</small><b>21</b></div><div class="kpi"><small>Allievi iscritti</small><b>247 / 328</b></div><div class="kpi"><small>Presenze mancanti</small><b>3</b>attività</div></div>
+<section><h2>Iscrizioni</h2><p>Stato attuale: <span class="pill" id="stato">Aperte a tutti</span></p>
+<form onsubmit="return false"><select id="selStato"><option>Chiuse</option><option>Solo organizzatori</option><option selected>Aperte a tutti</option></select> <button onclick="document.getElementById('stato').textContent=document.getElementById('selStato').value">Imposta lo stato</button></form>
+<p><button onclick="alert('Parte UNA mail a tutti gli allievi e docenti: «Sono aperte le iscrizioni alle GA».')">Apri le iscrizioni e avvisa tutti</button></p></section>
+<section><h2>Assegnazione casuale</h2><p>81 allievi senza attività in qualche blocco · posti liberi: 96</p>
+<p><button>Anteprima</button> <button>Assegna a caso</button> <button value="save">Annulla le assegnazioni</button></p></section>
+<section><h2>Esportazioni</h2><p><a class="button" href="#">Attività (Excel)</a> <a class="button" href="#">Presenze (Excel)</a> <a class="button" href="#">Allievi senza iscrizione (CSV)</a></p></section>
+<section><h2>Presenze – Unihockey, Blocco 1</h2><table><thead><tr><th>Allievo</th><th>Classe</th><th>Presente</th></tr></thead><tbody>
+<tr><td>Allievo A</td><td>E3AA</td><td><input type="checkbox" checked></td></tr><tr><td>Allievo B</td><td>I2AA</td><td><input type="checkbox" checked></td></tr><tr><td>Allievo C</td><td>D2DIC</td><td><input type="checkbox"></td></tr></tbody></table></section>
+</section>
+
+<section class="page" id="p-tornei">
+<h1>Torneo di calcio GA 2027 <span class="pill live">● risultati in diretta</span></h1>
+<p class="muted">8 squadre · eliminazione diretta · Campo A e Campo B · arbitri assegnati</p>
+<h2>Tabellone</h2>
+<div class="bracket">
+<div class="round"><small>Quarti</small>
+<div class="match"><div class="win"><span>Gli Ingegneri</span><b>3</b></div><div><span>Chimica FC</span><b>1</b></div></div>
+<div class="match"><div><span>Disegno United</span><b>0</b></div><div class="win"><span>I4BD Stars</span><b>2</b></div></div>
+<div class="match"><div class="win"><span>Elettro Boys</span><b>4</b></div><div><span>Real Trevano</span><b>2</b></div></div>
+<div class="match"><div class="win"><span>Atletico 113</span><b>1</b></div><div><span>Canobbio City</span><b>0</b></div></div></div>
+<div class="round"><small>Semifinali</small>
+<div class="match"><div><span>Gli Ingegneri</span><b id="s1">1</b></div><div><span>I4BD Stars</span><b id="s2">1</b></div></div>
+<div class="match"><div><span>Elettro Boys</span><b>–</b></div><div><span>Atletico 113</span><b>–</b></div></div></div>
+<div class="round"><small>Finale</small><div class="match"><div><span>?</span><b>–</b></div><div><span>?</span><b>–</b></div></div></div>
+</div>
+<h2>Prossime partite</h2>
+<table><thead><tr><th>Ora</th><th>Campo</th><th>Partita</th><th>Arbitro</th></tr></thead><tbody>
+<tr><td>16:20</td><td>Campo A</td><td>Gli Ingegneri – I4BD Stars <span class="pill live">in corso</span></td><td>Docente</td></tr>
+<tr><td>16:20</td><td>Campo B</td><td>Elettro Boys – Atletico 113</td><td>Docente</td></tr>
+<tr><td>17:00</td><td>Campo A</td><td>Finale</td><td>da assegnare</td></tr></tbody></table>
+<p class="muted">Anche gironi all'italiana, gironi + eliminazione, classifica automatica con spareggi, vista proiettore per lo schermo grande e stampa del tabellone.</p>
+</section>
+
+<section class="page" id="p-utenti">
+<h1>Utenti e ruoli</h1>
+<form onsubmit="return false"><input placeholder="Nome o ID"> <button>Cerca</button></form>
+<table><thead><tr><th>Utente</th><th>Ruoli</th><th>Aggiungi ruolo</th></tr></thead><tbody>
+<tr><td>Allievo A<br><small>abc123@student.edu.ti.ch</small></td><td><span class="pill">Allievo</span> <span class="pill">Organizzatore</span></td><td><select><option>Responsabile GA</option><option>Responsabile tornei</option></select> <button>Aggiungi</button></td></tr>
+<tr><td>Docente B<br><small>docente@edu.ti.ch</small></td><td><span class="pill">Docente</span></td><td><select><option>Responsabile GA</option></select> <button>Aggiungi</button></td></tr>
+<tr><td>Relatore C<br><small>associazione@esempio.ch</small></td><td><span class="pill">Relatore</span></td><td><select><option>Docente</option></select> <button>Aggiungi</button></td></tr>
+</tbody></table>
+<section><h2>Inviti per docenti e relatori</h2><form onsubmit="return false"><label>E-mail</label><input placeholder="nome@esempio.ch"><select><option>Relatore</option><option>Docente</option></select> <button>Crea link d'invito</button></form><p class="muted">Il link vale una sola volta per 14 giorni e porta già il ruolo.</p></section>
+<section><h2>Impostazioni</h2><p>Anno 2026-2027 (corrente) · Giorno GA 21.04.2027 · Blocchi orari modificabili · QR code del sito per le locandine</p></section>
+</section>
+
+</main>
+<script>
+const PAGES={login:'Accedi',registrazione:'Registrati',home:'Home',attivita:'Attività',programma:'Il mio programma',proponi:'Proponi attività',approvazione:'Approvazione',gestione:'Gestione GA',tornei:'Tornei',utenti:'Utenti e impostazioni'};
+const ROLE={ospite:['login','registrazione'],allievo:['home','attivita','programma','proponi','tornei'],docente:['home','attivita','programma','proponi','tornei'],relatore:['home','proponi','tornei'],
+ resp_ga:['home','attivita','approvazione','gestione','tornei'],resp_tornei:['home','attivita','tornei'],resp_sito:['home','attivita','programma','proponi','approvazione','gestione','tornei','utenti']};
+let cur='home';
+function setRole(r){document.getElementById('role').value=r;const m=document.getElementById('menu');m.innerHTML='';
+ ROLE[r].forEach(p=>{const a=document.createElement('a');a.href='#';a.textContent=PAGES[p];a.onclick=e=>{e.preventDefault();go(p)};m.appendChild(a)});
+ if(r!=='ospite'){const b=document.createElement('button');b.textContent='Esci';b.onclick=()=>setRole('ospite');m.appendChild(b)}
+ go(ROLE[r].includes(cur)?cur:ROLE[r][0])}
+function go(p){cur=p;document.querySelectorAll('.page').forEach(s=>s.classList.toggle('on',s.id==='p-'+p));window.scrollTo(0,0)}
+const ACT=[['Unihockey','Blocco 1','Palestra doppia',20,7],['Rocket League','Blocco 1–2','423',33,12],['Attività sul ritmo','Blocco 1','222',20,3],['Lezione sull\'animazione','Blocco 2','344',15,5],
+ ['Pallavolo','Blocco 2','Palestra doppia',20,0],['Combattimento medievale','Blocco 3','Giardino',10,4],['Macramè / pomeriggio creativo','Blocco 3','124',14,9],['Arco','Blocco 3','Giardino',9,1],['Giochi da tavolo','Blocco 4','413',10,6]];
+function rows(){document.getElementById('actRows').innerHTML=ACT.map((a,i)=>{const f=a[4],c=f===0?'full':f<=3?'low':'';
+ return `<tr><td><b>${a[0]}</b></td><td>${a[1]}</td><td>${a[2]}</td><td><span class="seats ${c}">${f===0?'completo':f+' / '+a[3]}</span></td><td>${f?`<button onclick="iscr(${i})">Iscriviti</button>`:''}</td></tr>`}).join('')}
+function iscr(i){ACT[i][4]--;rows();alert('Iscritto a «'+ACT[i][0]+'». Il posto è già sparito anche sugli altri schermi.')}
+rows();
+setInterval(()=>{const i=Math.floor(Math.random()*ACT.length);if(ACT[i][4]>0&&Math.random()<.5){ACT[i][4]--;rows()}},4000);
+setInterval(()=>{const e=document.getElementById(Math.random()<.5?'s1':'s2');if(Math.random()<.3)e.textContent=+e.textContent+1},6000);
+setRole('allievo');
+</script>
+
+</body></html>

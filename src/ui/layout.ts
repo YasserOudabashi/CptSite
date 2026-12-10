@@ -49,7 +49,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-ap
 body>header{background:#0f6b5c;color:#fff;box-shadow:var(--shadow)}
 body>header>*{max-width:68rem;margin:0 auto;padding-left:1rem;padding-right:1rem}
 .site-title{margin:0;padding-top:.8rem;font-size:1.2rem}
-.site-title small{font-weight:400;opacity:.8}
+.site-title small{font-weight:400;color:#fff;opacity:.85}
 nav.menu{display:flex;flex-wrap:wrap;gap:.35rem;align-items:center;padding-top:.6rem;padding-bottom:.7rem}
 nav.menu a,nav.menu button{color:#fff;text-decoration:none;padding:.3rem .7rem;border-radius:999px;font:inherit;font-size:.92rem;background:#ffffff1f;border:0;cursor:pointer;line-height:1.3}
 nav.menu a:hover,nav.menu button:hover{background:#ffffff40}
