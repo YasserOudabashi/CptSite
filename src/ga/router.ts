@@ -21,27 +21,36 @@ const KINDS: Record<string, string> = { allievo: 'Allievo', docente: 'Docente', 
 
 type Ctx = { mine: Set<number>; canEnroll: boolean; flash: string };
 
+// Righello dei posti: una tacca per posto (fino a 40), la parte piena sono i posti occupati.
+function seatsBar(enrolled: number, max: number): string {
+  const free = Math.max(max - enrolled, 0);
+  const pct = max ? Math.min(100, Math.round((enrolled / max) * 100)) : 100;
+  const step = max ? `${(100 / Math.min(max, 40)).toFixed(3)}%` : '100%';
+  return `<span class="righello" style="--pieno:${pct}%;--passo:${step}" role="img" aria-label="${enrolled} posti occupati su ${max}"></span>
+<span class="seats${free > 0 && free <= 3 ? ' pochi' : ''}">${free > 0 ? `${free} liberi su ${max}` : 'Completo'}</span>`;
+}
+
 function card(rows: SessionRow[], ctx: Ctx): string {
   const a = rows[0];
   const sessions = rows
-    .map((s) => {
-      const full = s.enrolled >= s.max;
-      return `<li data-session="${s.session_id}">${esc(s.block)} · ${s.start}–${s.end}
-<progress value="${s.enrolled}" max="${s.max}"></progress>
-<span class="seats">${full ? '<strong>Posti esauriti</strong>' : `${s.max - s.enrolled} posti liberi su ${s.max}`}</span>${
+    .map(
+      (s) => `<li data-session="${s.session_id}"><span class="quando">${esc(s.block)} · ${s.start}–${s.end}</span>
+${seatsBar(s.enrolled, s.max)}${
         ctx.canEnroll
           ? ctx.mine.has(s.session_id)
-            ? ` <form method="post" action="/iscrizione/${s.session_id}/annulla" style="display:inline"><button>Annulla iscrizione</button></form>`
-            : ` <form method="post" action="/iscrizione/${s.session_id}" style="display:inline"><button>Iscriviti</button></form>`
-          : ''
-      }</li>`;
-    })
+            ? `<form method="post" action="/iscrizione/${s.session_id}/annulla"><button value="save">Annulla iscrizione</button></form>`
+            : s.enrolled >= s.max
+              ? '<span></span>'
+              : `<form method="post" action="/iscrizione/${s.session_id}"><button>Iscriviti</button></form>`
+          : '<span></span>'
+      }</li>`,
+    )
     .join('');
-  return `<article style="border:1px solid #8886;border-radius:.5rem;padding:.5rem 1rem;margin:.75rem 0">
-<h2 style="margin:.25rem 0"><a href="/attivita/${a.activity_id}">${esc(a.title)}</a></h2>
-<p style="margin:.25rem 0">${esc(a.description)}</p>
-<p style="margin:.25rem 0"><small>Aula: ${a.room ? esc(a.room) : 'da definire'} · ${esc(KINDS[a.organizer_kind])}: ${esc(a.organizer)}</small></p>
-<ul style="margin:.25rem 0">${sessions}</ul></article>`;
+  return `<article class="attivita">
+<h2><a href="/attivita/${a.activity_id}">${esc(a.title)}</a></h2>
+<p>${esc(a.description)}</p>
+<p class="dati">Aula ${a.room ? esc(a.room) : 'da definire'} · ${esc(KINDS[a.organizer_kind])}: ${esc(a.organizer)}</p>
+<ul class="sessioni">${sessions}</ul></article>`;
 }
 
 export async function listPage(pool: Pool, query: Record<string, unknown>, ctx: Ctx = { mine: new Set(), canEnroll: false, flash: '' }): Promise<string> {
@@ -71,8 +80,11 @@ ${ctx.flash}
   function show(map){
     document.querySelectorAll('li[data-session]').forEach(function(li){
       var s=map[li.getAttribute('data-session')]; if(!s) return;
-      li.querySelector('progress').max=s.max; li.querySelector('progress').value=s.n;
-      li.querySelector('.seats').innerHTML=s.n>=s.max?'<strong>Posti esauriti</strong>':(s.max-s.n)+' posti liberi su '+s.max;
+      var free=Math.max(s.max-s.n,0), bar=li.querySelector('.righello'), lab=li.querySelector('.seats');
+      bar.style.setProperty('--pieno',(s.max?Math.min(100,Math.round(s.n/s.max*100)):100)+'%');
+      bar.setAttribute('aria-label',s.n+' posti occupati su '+s.max);
+      var t=free>0?free+' liberi su '+s.max:'Completo';
+      if(lab.textContent!==t){lab.textContent=t;lab.className='seats'+(free>0&&free<=3?' pochi':'');void lab.offsetWidth;lab.classList.add('cambiato');}
     });
   }
   // EventSource si riconnette da solo se la connessione cade; a ogni connessione il server rimanda lo stato.
@@ -150,8 +162,8 @@ async function approvalPage(pool: Pool, flash = ''): Promise<string> {
         i === 0 ? a.first_block_id : a.second_block_id,
         a.ga_day_id,
       )}</select></label></p>`).join('');
-    return `<form method="post" action="/approvazione/${a.id}" style="border:1px solid #8886;border-radius:.5rem;padding:.5rem 1rem;margin:.75rem 0">
-<h2 style="margin:.25rem 0">${esc(a.title)}</h2>
+    return `<form method="post" action="/approvazione/${a.id}" class="riquadro">
+<h2>${esc(a.title)}</h2>
 <p><small>${esc(a.organizer)} (${esc(a.email)}) · tel. ${esc(a.contact)} · prima scelta ${esc(name(a.first_block_id))}, seconda ${esc(name(a.second_block_id))}</small></p>
 <p><label>Titolo <input name="title" value="${esc(a.title)}" required></label></p>
 <p><label>Descrizione<br><textarea name="description" rows="3" cols="50" required>${esc(a.description)}</textarea></label></p>
@@ -173,7 +185,7 @@ ${flash}
 ${pending.map(item).join('') || '<p>Nessuna proposta da approvare.</p>'}
 <h2>Materiali richiesti (attività approvate)</h2>
 <p><a href="/approvazione/materiali.csv">Esporta in CSV</a></p>
-<table border="1" cellpadding="6" style="border-collapse:collapse"><tr><th>Attività</th><th>Organizzatore</th><th>Materiali</th></tr>${
+<table><tr><th>Attività</th><th>Organizzatore</th><th>Materiali</th></tr>${
     materials.map((m) => `<tr><td>${esc(m.title)}</td><td>${esc(m.organizer)}</td><td>${esc(m.materials)}</td></tr>`).join('') ||
     '<tr><td colspan="3">Nessun materiale richiesto.</td></tr>'
   }</table>
@@ -185,8 +197,8 @@ const STATUS: Record<string, string> = { proposta: 'in attesa di approvazione', 
 async function minePage(pool: Pool, userId: number, flash = ''): Promise<string | null> {
   const mine = await listMine(pool, userId);
   if (!mine.length) return null;
-  const item = (a: Mine) => `<section style="border:1px solid #8886;border-radius:.5rem;padding:.5rem 1rem;margin:.75rem 0">
-<h2 style="margin:.25rem 0">${esc(a.title)}</h2>
+  const item = (a: Mine) => `<section class="riquadro">
+<h2>${esc(a.title)}</h2>
 <p>Stato: <strong>${STATUS[a.status] ?? esc(a.status)}</strong>${a.reject_reason ? ` — motivo: ${esc(a.reject_reason)}` : ''}</p>
 <form method="post" action="/la-mia-attivita/${a.id}">
 <p><label>Descrizione<br><textarea name="description" rows="3" cols="50" required>${esc(a.description)}</textarea></label></p>
@@ -224,7 +236,7 @@ export function gaRouter(pool: Pool): Router {
     try {
       const state = await getEnrollState(pool);
       const esito = readCookie(req, 'esito');
-      let flash = `<p>Iscrizioni: <strong>${STATES[state]}</strong>.</p>`;
+      let flash = `<p class="stato">Iscrizioni: <strong>${STATES[state]}</strong></p>`;
       if (esito) {
         res.clearCookie('esito');
         try {

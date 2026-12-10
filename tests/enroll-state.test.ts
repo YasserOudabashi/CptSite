@@ -48,7 +48,7 @@ const state = async () => (await pool.query('SELECT enrollment_state s FROM scho
 
 test('stato iniziale chiuse, visibile in Home; i tre stati si impostano a mano', async () => {
   assert.equal(await state(), 'chiuse');
-  assert.match(await (await fetch(`${base}/`)).text(), /Iscrizioni alle GA: <strong>Chiuse/);
+  assert.match(await (await fetch(`${base}/`)).text(), /Iscrizioni: <strong>Chiuse/);
   assert.equal((await post('/gestione-ga/stato', { state: 'solo_organizzatori' })).status, 200);
   assert.match(await (await fetch(`${base}/`)).text(), /Solo organizzatori/);
   assert.equal((await post('/gestione-ga/stato', { state: 'boh' })).status, 400);

@@ -82,7 +82,7 @@ ${esc(ROLE_LABEL[r] ?? r)} <button title="Togli ruolo">×</button></form>`,
 <h1>Utenti e ruoli</h1>
 ${flash}
 <form method="get" action="/admin/utenti"><p><input type="search" name="q" value="${esc(q)}" placeholder="Nome o ID"> <button>Cerca</button></p></form>
-<table border="1" cellpadding="6" style="border-collapse:collapse"><tr><th>Utente</th><th>Ruoli</th><th></th></tr>${rows || '<tr><td colspan="3">Nessun utente trovato.</td></tr>'}</table>
+<table><tr><th>Utente</th><th>Ruoli</th><th></th></tr>${rows || '<tr><td colspan="3">Nessun utente trovato.</td></tr>'}</table>
 </body></html>`;
 }
 
@@ -105,7 +105,7 @@ ${flash}
 <p><button>Crea invito</button></p></form>
 <p>Il link è monouso e scade dopo 14 giorni. Il sito non invia la mail: copia il link e mandalo tu.</p>
 <h2>Inviti creati</h2>
-<table border="1" cellpadding="6" style="border-collapse:collapse"><tr><th>Persona</th><th>Tipo</th><th>Stato</th></tr>${rows || '<tr><td colspan="3">Nessun invito.</td></tr>'}</table>
+<table><tr><th>Persona</th><th>Tipo</th><th>Stato</th></tr>${rows || '<tr><td colspan="3">Nessun invito.</td></tr>'}</table>
 </body></html>`;
 }
 
@@ -143,10 +143,10 @@ async function settingsPage(pool: Pool, url: string, flash = ''): Promise<string
 <h1>Impostazioni</h1>
 ${flash}
 <h2>Anno scolastico</h2>
-<table border="1" cellpadding="6" style="border-collapse:collapse">${yearRows}</table>
+<table>${yearRows}</table>
 <form method="post" action="/admin/impostazioni/anno"><p><label>Nuovo anno <input name="name" placeholder="2027-2028" required pattern="\d{4}-\d{4}"></label> <button>Crea</button></p></form>
 <h2>Blocchi orari</h2>
-<table border="1" cellpadding="6" style="border-collapse:collapse"><tr><th>Nome</th><th>Inizio</th><th>Fine</th><th>Tipo</th><th></th></tr>${blockRows}</table>
+<table><tr><th>Nome</th><th>Inizio</th><th>Fine</th><th>Tipo</th><th></th></tr>${blockRows}</table>
 <h2>Date delle GA</h2>
 <p>Date: <strong>${esc(gaDatesLabel(days))}</strong>. Il sito funziona anche senza date.</p>
 <ul>${dayRows}</ul>

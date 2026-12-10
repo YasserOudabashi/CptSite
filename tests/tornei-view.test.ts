@@ -138,7 +138,7 @@ test('US-038: l\'arbitro vede le partite che arbitra; le partite in corso sono e
   await pool.query(`UPDATE tournament_matches SET status = 'in corso' WHERE id = $1`, [m.id]);
   const page = await (await get(`/tornei/${t}`)).text();
   assert.match(page, /IN CORSO/);
-  assert.match(page, /background:#ffd54f55/);
+  assert.match(page, /class="mio"/);
   assert.match(await (await get('/tornei/mie')).text(), /IN CORSO/);
 });
 
@@ -149,7 +149,7 @@ test('US-038: vista a schermo intero per il proiettore: niente menu né moduli, 
   assert.match(normal, /Schermo intero/);
   const screen = await (await get(`/tornei/${t}?schermo=1`)).text();
   assert.doesNotMatch(screen, /Gestisci il torneo|<form/);
-  assert.match(screen, /body>header\{display:none\}/);
+  assert.match(screen, /html \.barra,html nav\.menu/);
   assert.match(screen, /Classifiche e tabellone/);
   assert.match(screen, /EventSource/); // si aggiorna da sola
 });

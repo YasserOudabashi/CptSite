@@ -14,7 +14,7 @@ export function matchLine(m: MatchRow, all: MatchRow[], groups: Map<number, stri
   const h = esc(slotLabel(m.home, m.home_src, groups));
   const a = esc(slotLabel(m.away, m.away_src, groups));
   const live = m.status === 'in corso';
-  return `<li data-match="${m.id}"${live ? ' style="background:#ffd54f55;border-radius:.25rem;padding:.1rem .3rem"' : ''}><strong>${h} – ${a}</strong> ${resultText(m) ? `<strong>${resultText(m)}</strong>` : ''}
+  return `<li data-match="${m.id}"${live ? ' class="mio"' : ''}><strong>${h} – ${a}</strong> ${resultText(m) ? `<strong>${resultText(m)}</strong>` : ''}
 <small>${esc(m.group_name ?? roundName(all, m))} · ${fmtWhen(m.starts_at)}${m.field ? ' · ' + esc(m.field) : ''}${m.referee ? ' · arbitro ' + esc(m.referee) : ''}${live ? ' · IN CORSO' : ''}${
     m.postponed_reason ? ` · <em>rinviata: ${esc(m.postponed_reason)}</em>` : ''}${m.note ? ` · ${esc(m.note)}` : ''}</small>${edit ? ` <a href="/tornei/${m.tournament_id}/partite/${m.id}">Risultato</a>` : ''}</li>`;
 }
@@ -45,7 +45,7 @@ export function bracketHtml(matches: MatchRow[], groups: Map<number, string>): s
           const line = (name: string | null, src: string | null, score: number | null, win: boolean) =>
             `<div${win ? ' style="font-weight:bold"' : ''}>${esc(slotLabel(name, src, groups))}${score != null ? ` <span>${score}</span>` : ''}</div>`;
           const w = m.status === 'finita' ? m.winner_id : null;
-          return `<div style="border:1px solid #8886;border-radius:.4rem;padding:.25rem .5rem;margin:.4rem 0">${line(m.home, m.home_src, m.home_score, !!w && w === m.home_id)}${line(m.away, m.away_src, m.away_score, !!w && w === m.away_id)}</div>`;
+          return `<div class="partita">${line(m.home, m.home_src, m.home_score, !!w && w === m.home_id)}${line(m.away, m.away_src, m.away_score, !!w && w === m.away_id)}</div>`;
         })
         .join('')}</div>`;
     })

@@ -85,7 +85,7 @@ export async function managePage(pool: Pool, flash = '', yearId?: number): Promi
   ]);
   const years = await listSchoolYears(pool);
   const table = (head: string[], rows: string[]) =>
-    `<table border="1" cellpadding="6" style="border-collapse:collapse"><tr>${head.map((h) => `<th>${h}</th>`).join('')}</tr>${rows.join('')}</table>`;
+    `<table><tr>${head.map((h) => `<th>${h}</th>`).join('')}</tr>${rows.join('')}</table>`;
   const STATUS: Record<string, string> = { proposta: 'proposta', approvata: 'approvata', rifiutata: 'rifiutata' };
   const people = (list: Person[]) =>
     list.length
@@ -169,7 +169,7 @@ ${
 <h2>Presenze mancanti</h2>
 ${
     missing.length
-      ? `<table border="1" cellpadding="6" style="border-collapse:collapse"><tr><th>Attività</th><th>Quando</th><th>Organizzatore</th><th>Contatto</th></tr>${missing
+      ? `<table><tr><th>Attività</th><th>Quando</th><th>Organizzatore</th><th>Contatto</th></tr>${missing
           .map(
             (m) => `<tr><td><a href="/attivita/${m.id}">${esc(m.title)}</a></td><td>${m.day} · ${esc(m.block)}</td><td>${esc(m.organizer)}</td><td>${esc(m.email)}${m.phone ? ` · ${esc(m.phone)}` : ''}</td></tr>`,
           )

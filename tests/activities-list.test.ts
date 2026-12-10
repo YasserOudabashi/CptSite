@@ -62,9 +62,9 @@ const get = async (q = '') => (await fetch(`${base}/attivita${q}`)).text();
 test('mostra solo le approvate, con posti esauriti', async () => {
   const html = await get();
   assert.match(html, /Scacchi/);
-  assert.match(html, /Posti esauriti/);
+  assert.match(html, /Completo/);
   assert.match(html, /Yoga/);
-  assert.match(html, /5 posti liberi su 5/);
+  assert.match(html, /5 liberi su 5/);
   assert.doesNotMatch(html, /Segreta/);
   assert.match(html, /Aula 101/);
 });

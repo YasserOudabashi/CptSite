@@ -39,7 +39,7 @@ export async function myMatches(pool: Pool, userId: number, limit = 50): Promise
 export function myMatchesHtml(rows: MyMatch[]): string {
   return `<ul>${rows
     .map(
-      (m) => `<li${m.status === 'in corso' ? ' style="background:#ffd54f55;border-radius:.25rem;padding:.1rem .3rem"' : ''}><strong>${fmtWhen(m.starts_at)}</strong> · <a href="/tornei/${m.tournament_id}">${esc(m.tournament)}</a> ·
+      (m) => `<li${m.status === 'in corso' ? ' class="mio"' : ''}><strong>${fmtWhen(m.starts_at)}</strong> · <a href="/tornei/${m.tournament_id}">${esc(m.tournament)}</a> ·
 ${m.role === 'arbitro' ? `arbitri ${esc(m.home ?? 'da definire')} – ${esc(m.away ?? 'da definire')}` : `contro ${esc(m.opponent ?? 'da definire')}`}
 ${m.field ? `· campo: ${esc(m.field)}` : '· campo da definire'}${m.role === 'giocatore' && m.referee ? ` · arbitro: ${esc(m.referee)}` : ''}${m.status === 'in corso' ? ' · <strong>IN CORSO</strong>' : ''}${m.postponed_reason ? ` · <em>rinviata: ${esc(m.postponed_reason)}</em>` : ''}</li>`,
     )

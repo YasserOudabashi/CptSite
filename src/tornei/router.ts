@@ -197,7 +197,7 @@ export function torneiRouter(pool: Pool): Router {
       const calendar = all.length
         ? `<h2>Classifiche e tabellone</h2>${standingsHtml(await groupStandings(pool, t), t.score_type === 'set')}${bracketHtml(all, gmap)}${scorersHtml(await scorers(pool, t.id))}<h2>Partite</h2><ul>${shown.map((m) => matchLine(m, all, gmap, !screen && (org || m.referee_id === req.user!.id))).join('') || '<li>Nessuna partita con questi filtri.</li>'}</ul>`
         : '';
-      const head = screen ? '<style>html body>header{display:none}html body>main{max-width:none;font-size:1.25rem}</style>' : '<style>@media print{body>header,nav,form,button,.noprint{display:none!important}.bracket{overflow:visible!important;flex-wrap:wrap}.bracket>div,li,tr{break-inside:avoid}body{font-size:11pt}}</style>';
+      const head = screen ? '<style>html .barra,html nav.menu,html .menu-apri,html .cartiglio dl{display:none}html .telaio{display:block;max-width:none}html main{font-size:1.25rem}</style>' : '<style>@media print{.barra,nav,form,button,.noprint{display:none!important}.bracket{overflow:visible!important;flex-wrap:wrap}.bracket>div,li,tr{break-inside:avoid}body{font-size:11pt}}</style>';
       res.send(doc(t.name, `<h1>${esc(t.name)}</h1>${takeFlash(req, res)}
 <p>${esc(t.sport)} · ${FORMATS[t.format]} · stato: <strong>${t.status}</strong> · anno ${esc(t.year_name)}${screen ? '' : ` · <a href="/tornei/${t.id}?schermo=1">Schermo intero</a>`}</p>
 ${screen ? '' : '<p class="noprint"><button onclick="window.print()">Stampa calendario e tabellone</button></p>'}
