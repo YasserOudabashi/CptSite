@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Domande per lavorare meglio</title>
+<style>
+:root{color-scheme:light dark;--carta:#f5f7f8;--griglia:#e2e8ec;--foglio:#fff;--ink:#16324f;--tenue:#5a6b7b;--filo:#16324f40;--giallo:#f2c230;--giallo-t:#fbeeb8;
+--din:"Bahnschrift","DIN Alternate","DIN 2014","Roboto Condensed","Arial Narrow",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--carta:#0f2c4c;--griglia:#183b62;--foglio:#123559;--ink:#e9f1f9;--tenue:#a3bdd6;--filo:#e9f1f950;--giallo-t:#4a4220}}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:16px/1.55 system-ui,"Segoe UI",sans-serif;background:var(--carta) linear-gradient(var(--griglia) 1px,transparent 1px) 0 0/20px 20px,linear-gradient(90deg,var(--griglia) 1px,transparent 1px) 0 0/20px 20px}
+main{max-width:52rem;margin:0 auto;padding:1.5rem 1rem 7rem}
+.cartiglio{display:grid;grid-template-columns:1fr auto;border:2px solid var(--ink);background:var(--foglio);margin-bottom:1.2rem}
+.cartiglio h1{margin:0;padding:1rem 1.2rem;font:600 1.8rem/1.15 var(--din)}
+.cartiglio div{border-left:2px solid var(--ink);padding:.6rem .9rem;font:600 .95rem var(--din)}
+.cartiglio small{display:block;font-weight:400;color:var(--tenue)}
+h2{font:600 1.3rem var(--din);margin:2rem 0 .5rem}
+.lead{max-width:70ch}
+.q{background:var(--foglio);border:1px solid var(--filo);padding:.9rem 1.1rem;margin:.7rem 0}
+.q>b{display:block;font:600 1rem var(--din);margin-bottom:.3rem}
+.hint{color:var(--tenue);font-size:.9rem;margin:0 0 .5rem}
+label{display:flex;gap:.45rem;align-items:flex-start;margin:.25rem 0;cursor:pointer}
+input[type=radio],input[type=checkbox]{accent-color:var(--ink);margin-top:.3rem}
+textarea{width:100%;min-height:3.2rem;font:inherit;color:inherit;background:var(--foglio);border:1px solid var(--filo);border-bottom:2px solid var(--ink);padding:.45rem .6rem;margin-top:.4rem}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--ink);color:var(--carta);padding:.7rem 1rem;display:flex;gap:.8rem;justify-content:center;align-items:center;flex-wrap:wrap;border-top:3px solid var(--giallo)}
+button{font:600 .95rem var(--din);background:var(--giallo);color:#16324f;border:0;padding:.5rem 1.1rem;cursor:pointer}
+button.sec{background:transparent;color:inherit;border:1px solid currentColor}
+#out{white-space:pre-wrap;background:var(--foglio);border:1px solid var(--filo);padding:1rem;display:none}
+@media (max-width:600px){.cartiglio{grid-template-columns:1fr}.cartiglio div{border-left:0;border-top:2px solid var(--ink)}}
+</style>
+</head>
+<body>
+<main>
+<div class="cartiglio"><h1>Domande per lavorare meglio</h1><div><small>Preparato il</small>10.12.2026</div></div>
+<p class="lead">Rispondi solo a quello che vuoi: le domande vuote le salto. Alla fine premi <b>Copia le risposte</b> e incollale in chat. Le risposte su come lavori le salvo nella mia memoria, così valgono per tutti i progetti; quelle sul progetto le metto nei file giusti. Le risposte restano salvate in questo browser anche se chiudi la pagina.</p>
+<div id="form"></div>
+<pre id="out"></pre>
+</main>
+<div class="bar"><button id="copy">Copia le risposte</button><button class="sec" id="reset">Svuota</button><span id="msg"></span></div>
+<script>
+// [sezione, testo, suggerimento, tipo, opzioni]  tipo: r = una scelta, c = più scelte, t = testo libero
+const Q=[
+['A. Come lavori: per me, valido per tutti i progetti'],
+['A1','Quando mi dai un compito, quanto devo chiederti prima di partire?','Oggi a volte ti ho chiesto e a volte ho deciso da solo.','r',['Chiedimi solo le cose che cambiano davvero il risultato, il resto decidilo tu','Chiedimi sempre prima di cose grosse (design, struttura, testi da mandare ad altri)','Non chiedermi quasi niente: fai, poi mi dici cosa hai scelto']],
+['A2','Quanto lunghi vuoi i miei messaggi finali?','','r',['Cortissimi: cosa ho fatto e cosa devi fare tu, niente altro','Medi: un riepilogo con titoletti, come oggi','Dettagliati, con tutte le scelte spiegate']],
+['A3','I documenti che vanno ad altre persone (temi, mail, verbali): cosa NON devo mai metterci?','Esempio di oggi: niente risultati di sondaggi né opinioni nel file dei temi.','t'],
+['A4','Formato preferito per i file che prepari per te','','c',['Word (.docx)','Una pagina web unica (.html) da aprire anche dalla chiavetta','PDF pronto da stampare','Excel per elenchi e tabelle']],
+['A5','Mail: cosa posso fare da solo?','','r',['Solo preparare le bozze, le mando sempre io','Posso inviare le mail di routine (es. promemoria) se me lo dici nel messaggio','Posso inviare anche senza chiedere se il testo l\'hai già approvato']],
+['A6','Nomi veri di allievi e docenti: dove posso usarli?','','c',['Nei documenti per le riunioni (presenze, temi con chi propone)','Nelle demo e nelle prove del sito: meglio di no, usa nomi inventati','Nei file su GitHub (repo privata)','Mai fuori dai file della scuola']],
+['A7','Commit e push su GitHub','','r',['Sempre da solo appena i test passano','Commit da solo, push solo quando te lo dico','Chiedimi prima di ogni commit']],
+['A8','Modelli: come vuoi che li usi?','Oggi: Sonnet scrive il codice, Fable o Opus controlla.','r',['Va bene così: Sonnet per scrivere, un altro modello per controllare','Usa sempre il modello più forte per tutto','Usa il più economico possibile e controllo io']],
+['A9','Quando qualcosa va storto (errore mio, file sbagliato, mail spostata male) come vuoi che te lo dica?','','r',['Subito e in una riga, poi lo sistemo','Solo nel riepilogo finale','Fermati e aspettami prima di sistemare']],
+['A10','Ci sono cose che faccio e che ti danno fastidio, o che vorresti facessi sempre?','Scrivile come vengono: le trasformo in regole.','t'],
+['A11','Orari e scadenze: quando sei di solito al PC, e quando posso lavorare da solo in background?','','t'],
+['A12','Promemoria: dove li vuoi?','Oggi ho messo la festa di fine anno nel calendario Google.','c',['Calendario Google','Calendario di Outlook della scuola','Solo nel file CLAUDE.md del progetto','In chat alla prossima sessione']],
+
+['B. Questo progetto (sito e scuola)'],
+['B1','Chi oltre a te userà e gestirà il sito l\'anno prossimo, quando tu non ci sarai più?','Mi serve per scrivere la documentazione per la persona giusta.','t'],
+['B2','Pubblicazione del sito','','r',['Aspetto il capilab (server della scuola)','Infomaniak: creo io l\'account','Un servizio gratuito (es. Render): creo io l\'account','Per ora solo link temporaneo da questo PC per le prove']],
+['B3','Nome del sito','Ora si chiama "Portale CPT Trevano".','t'],
+['B4','Prossima parte da sviluppare dopo il test','','r',['Calendario unico (US-040)','Assemblea paritetica (verbali, presenze, ordine del giorno)','Eco Comitato (aula, turni, attività)','PDF automatici']],
+['B5','Le 4 scelte che ho fatto da solo: va bene così?','','c',['OK: "Annulla assegnazioni" solo a iscrizioni chiuse','OK: assegnazione casuale solo agli allievi dell\'elenco ID (se caricato)','OK: risultati dei tornei solo dall\'arbitro e dagli organizzatori del torneo','OK: "Riproponi" precompila il modulo invece di creare subito la proposta']],
+['B6','Se una delle scelte sopra non va, cosa vuoi invece?','','t'],
+['B7','Il nuovo design "disegno tecnico": cosa cambieresti?','','t'],
+['B8','Ruoli: servono altri ruoli nel sito (es. Direzione in sola lettura, Membro Eco, Membro Assemblea)?','','t'],
+
+['C. Domande aperte nei file del progetto'],
+['C1','Jonathan Ghidini: qual è la mail giusta?','Nel file dei rappresentanti c\'è vfe655@student.edu.ti.ch, tu hai scritto vfe655@edu.ti.ch.','r',['vfe655@student.edu.ti.ch','vfe655@edu.ti.ch']],
+['C2','Chi ha proposto questi temi dell\'assemblea?','Giornate autogestite, Tavoli del quarto piano, Corsi sull\'intelligenza artificiale.','t'],
+['C3','Incontro con il capilab: quando pensi di farlo?','','t'],
+['C4','GA: regali ai relatori e buvette, cosa ha deciso il gruppo GA?','','t'],
+['C5','GA: info point (dove, chi, cosa)','','t'],
+['C5b','Aula lettura: Moscatelli o un altro docente ha accettato?','','t'],
+['C6','Esercito: la direzione ha dato l\'ok per l\'attività?','Contatto pronto: Fiorenzo Pichler.','r',['Sì','No','Non ho ancora chiesto']],
+['C7','Giornate sportive: in che giorno sono?','','t'],
+['C8','Eco Comitato: come deve funzionare la prenotazione dell\'aula 113?','','t'],
+['C9','Caselle mail GA ed Eco Comitato: indirizzi decisi?','','t'],
+['C10','Festa di fine anno: c\'è già qualcosa (data, budget, responsabili)?','Il promemoria è il 4 febbraio.','t'],
+['C11','Altro che vuoi dirmi','','t'],
+];
+const KEY='domande_2026-12-10';
+let st={};try{st=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+const f=document.getElementById('form');
+Q.forEach(q=>{
+  if(q.length===1){f.insertAdjacentHTML('beforeend',`<h2>${q[0]}</h2>`);return}
+  const [id,text,hint,type,opts]=q;let h=`<div class="q" data-id="${id}"><b>${id}. ${text}</b>${hint?`<p class="hint">${hint}</p>`:''}`;
+  if(type==='t')h+=`<textarea data-k="${id}"></textarea>`;
+  else{opts.forEach((o,i)=>{h+=`<label><input type="${type==='r'?'radio':'checkbox'}" name="${id}" value="${i}"> <span>${o}</span></label>`});h+=`<textarea data-k="${id}_nota" placeholder="nota (facoltativa)"></textarea>`}
+  f.insertAdjacentHTML('beforeend',h+'</div>');
+});
+document.querySelectorAll('input,textarea').forEach(el=>{
+  const k=el.dataset.k||el.name+':'+el.value;
+  if(el.type==='radio'||el.type==='checkbox')el.checked=!!st[k];else if(st[k])el.value=st[k];
+  el.addEventListener('input',()=>{if(el.type==='radio')document.querySelectorAll(`input[name="${el.name}"]`).forEach(r=>delete st[r.name+':'+r.value]);
+    st[k]=(el.type==='radio'||el.type==='checkbox')?el.checked:el.value;try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}});
+});
+function text(){const L=['RISPOSTE – DOMANDE PER LAVORARE MEGLIO (10.12.2026)'];
+  Q.forEach(q=>{if(q.length===1){L.push('','## '+q[0]);return}
+    const [id,t,,type,opts]=q;const box=document.querySelector(`.q[data-id="${id}"]`);const v=[];
+    if(type!=='t')box.querySelectorAll('input:checked').forEach(i=>v.push(opts[+i.value]));
+    box.querySelectorAll('textarea').forEach(a=>{if(a.value.trim())v.push(a.value.trim())});
+    if(v.length)L.push(`- ${id}. ${t} → ${v.join(' | ')}`)});
+  return L.join('\n')}
+document.getElementById('copy').onclick=async()=>{const t=text(),m=document.getElementById('msg');
+  try{await navigator.clipboard.writeText(t);m.textContent='Copiato: incollalo in chat'}catch(e){const o=document.getElementById('out');o.textContent=t;o.style.display='block';o.scrollIntoView();m.textContent='Copia il testo qui sopra'}};
+document.getElementById('reset').onclick=()=>{if(!confirm('Svuotare tutte le risposte?'))return;try{localStorage.removeItem(KEY)}catch(e){}location.reload()};
+</script>
+</body>
+</html>

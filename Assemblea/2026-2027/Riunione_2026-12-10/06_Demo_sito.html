@@ -1,178 +1,267 @@
 <!doctype html>
 <html lang="it"><head><meta charset="utf-8"><title>Demo – Portale CPT Trevano</title>
 <meta name="viewport" content="width=device-width, initial-scale=1"><style>
-:root{color-scheme:light dark;--bg:#f4f6f5;--card:#fff;--ink:#1c2521;--muted:#5c6b64;--line:#d9e0dc;--acc:#0f6b5c;--acc-ink:#fff;--acc-soft:#e3f1ed;--warn:#b54708;--warn-soft:#fef0e6;--ok:#1a7f37;--radius:10px;--shadow:0 1px 2px #0000000f,0 4px 14px #0000000a}
-@media (prefers-color-scheme:dark){:root{--bg:#121816;--card:#1b2320;--ink:#e6ece9;--muted:#9aa9a2;--line:#2e3a35;--acc:#4fc2a8;--acc-ink:#0d1614;--acc-soft:#1d3a33;--warn:#f0a060;--warn-soft:#3a2a1c;--ok:#58c27a;--shadow:none}}
+:root{color-scheme:light dark;
+--carta:#f5f7f8;--griglia:#e2e8ec;--foglio:#fff;--inchiostro:#16324f;--tenue:#5a6b7b;--filo:#16324f40;
+--giallo:#f2c230;--giallo-tenue:#fbeeb8;--rosso:#c8362e;--rosso-tenue:#f7dedb;--verde:#2f7d4f;--verde-tenue:#dcefe3;
+--din:"Bahnschrift","DIN Alternate","DIN 2014","D-DIN","Barlow","Roboto Condensed","Arial Narrow",system-ui,sans-serif;
+--testo:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+@media (prefers-color-scheme:dark){:root{
+--carta:#0f2c4c;--griglia:#183b62;--foglio:#123559;--inchiostro:#e9f1f9;--tenue:#a3bdd6;--filo:#e9f1f950;
+--giallo:#f2c230;--giallo-tenue:#4a4220;--rosso:#ff8c7f;--rosso-tenue:#4b2a35;--verde:#86d9a2;--verde-tenue:#1e4a3c}}
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-body>header{background:#0f6b5c;color:#fff;box-shadow:var(--shadow)}
-body>header>*{max-width:68rem;margin:0 auto;padding-left:1rem;padding-right:1rem}
-.site-title{margin:0;padding-top:.8rem;font-size:1.2rem}
-.site-title small{font-weight:400;color:#fff;opacity:.85}
-nav.menu{display:flex;flex-wrap:wrap;gap:.35rem;align-items:center;padding-top:.6rem;padding-bottom:.7rem}
-nav.menu a,nav.menu button{color:#fff;text-decoration:none;padding:.3rem .7rem;border-radius:999px;font:inherit;font-size:.92rem;background:#ffffff1f;border:0;cursor:pointer;line-height:1.3}
-nav.menu a:hover,nav.menu button:hover{background:#ffffff40}
-nav.menu form{margin:0 0 0 auto}
-body>main{max-width:68rem;margin:1.5rem auto 3rem;padding:0 1rem}
-h1{font-size:1.65rem;margin:.2rem 0 1rem;line-height:1.25}
-h2{font-size:1.25rem;margin:2rem 0 .7rem}
-h3{font-size:1.05rem;margin:1.4rem 0 .5rem}
-p{margin:.5rem 0 .9rem}
-a{color:var(--acc)}
-small,.muted{color:var(--muted)}
-hr{border:0;border-top:1px solid var(--line);margin:1.5rem 0}
-main>section,main>article,main>form,main>fieldset,main>details,main>.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1rem 1.2rem;margin:0 0 1rem;box-shadow:var(--shadow)}
-fieldset{border:1px solid var(--line);border-radius:var(--radius);padding:.8rem 1rem;margin:0 0 1rem}
-legend{font-weight:600;padding:0 .3rem}
-details>summary{cursor:pointer;font-weight:600}
-label{display:block;margin:.6rem 0 .25rem;font-weight:500}
-label:has(input[type=checkbox]),label:has(input[type=radio]){display:flex;gap:.45rem;align-items:center;font-weight:400}
-input,select,textarea{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:.5rem .65rem;max-width:100%}
-input[type=checkbox],input[type=radio]{width:1.05rem;height:1.05rem;accent-color:var(--acc);padding:0}
-input:not([type=checkbox]):not([type=radio]):not([type=submit]),select{min-width:min(18rem,100%)}
+body{margin:0;color:var(--inchiostro);font:16px/1.55 var(--testo);background-color:var(--carta);
+background-image:linear-gradient(var(--griglia) 1px,transparent 1px),linear-gradient(90deg,var(--griglia) 1px,transparent 1px);background-size:20px 20px}
+.salta{position:absolute;left:-999px}.salta:focus{left:1rem;top:.5rem;z-index:9;background:var(--giallo);color:#16324f;padding:.4rem .8rem}
+
+/* barra in alto */
+.barra{display:flex;align-items:center;gap:1rem;padding:.6rem 1.25rem;background:#16324f;color:#fff;border-bottom:3px solid var(--giallo)}
+@media (prefers-color-scheme:dark){.barra{background:#0a2240}}
+.marchio{display:flex;align-items:center;gap:.6rem;color:inherit;text-decoration:none;font:600 1.1rem/1.2 var(--din)}
+.sigla{display:inline-grid;place-items:center;width:2.6rem;height:1.9rem;border:2px solid currentColor;font:700 .95rem var(--din);letter-spacing:.04em}
+.anno{font:400 .9rem var(--din);opacity:.8}
+.barra form{margin:0 0 0 auto}
+.barra button{background:transparent;color:inherit;border:1px solid currentColor;padding:.3rem .8rem;margin:0}
+.menu-toggle{display:none}
+.menu-apri{display:none}
+
+/* telaio: menu a sinistra, foglio di lavoro a destra */
+.telaio{display:grid;grid-template-columns:15rem minmax(0,1fr);gap:2rem;max-width:76rem;margin:0 auto;padding:1.5rem 1.25rem 4rem}
+nav.menu{position:sticky;top:1rem;align-self:start;display:flex;flex-direction:column;gap:1.1rem;font-family:var(--din)}
+nav.menu h2{font:600 .85rem var(--din);color:var(--tenue);margin:0 0 .3rem;padding-bottom:.25rem;border-bottom:1px solid var(--filo)}
+nav.menu ul{list-style:none;margin:0;padding:0}
+nav.menu li{margin:0}
+nav.menu a{display:block;color:var(--inchiostro);text-decoration:none;padding:.3rem .5rem;border-left:3px solid transparent}
+nav.menu a:hover{border-left-color:var(--filo)}
+nav.menu a[aria-current=page]{border-left-color:var(--giallo);background:var(--giallo-tenue);font-weight:600}
+nav.menu .solo{display:flex;flex-wrap:wrap;gap:.25rem}
+
+/* cartiglio: il riquadro del titolo, come nei disegni tecnici */
+.cartiglio{display:grid;grid-template-columns:minmax(0,1fr) auto;border:2px solid var(--inchiostro);background:var(--foglio);margin:0 0 1.5rem}
+.cartiglio h1{margin:0;padding:1rem 1.2rem;font:600 2rem/1.15 var(--din);align-self:center}
+.cartiglio dl{display:grid;margin:0;border-left:2px solid var(--inchiostro);min-width:13rem}
+.cartiglio dl div{padding:.35rem .8rem;border-bottom:1px solid var(--filo)}
+.cartiglio dl div:last-child{border-bottom:0}
+.cartiglio dt{font-size:.75rem;color:var(--tenue)}
+.cartiglio dd{margin:0;font:600 1rem var(--din)}
+
+/* testo */
+main{min-width:0}
+h1{font:600 2rem/1.15 var(--din);margin:0 0 1rem}
+h2{font:600 1.35rem/1.25 var(--din);margin:2rem 0 .6rem}
+h3{font:600 1.1rem/1.3 var(--din);margin:1.4rem 0 .4rem}
+h2 a,h3 a{color:inherit}
+p{margin:.45rem 0 .85rem;max-width:72ch}
+a{color:var(--inchiostro);text-underline-offset:.15em}
+small,.muted{color:var(--tenue)}
+hr{border:0;border-top:1px solid var(--filo);margin:1.5rem 0}
+ul,ol{padding-left:1.3rem}li{margin:.2rem 0}
+
+/* riquadri: piatti, a filo d'inchiostro */
+main>section,main>article,main>fieldset,main>details,.riquadro,#elenco>article{background:var(--foglio);border:1px solid var(--filo);padding:1rem 1.2rem;margin:0 0 1rem}
+main>form{background:var(--foglio);border:1px solid var(--filo);padding:.8rem 1.2rem;margin:0 0 1rem}
+fieldset{border:1px solid var(--filo);padding:.8rem 1rem;margin:0 0 1rem}
+legend{font:600 1rem var(--din);padding:0 .3rem}
+details>summary{cursor:pointer;font:600 1rem var(--din)}
+
+/* moduli */
+label{display:block;margin:.65rem 0 .25rem;font:500 .95rem var(--din)}
+label:has(input[type=checkbox]),label:has(input[type=radio]){display:flex;gap:.45rem;align-items:center;font-family:var(--testo);font-weight:400}
+input,select,textarea{font:inherit;color:inherit;background:var(--foglio);border:1px solid var(--filo);border-bottom:2px solid var(--inchiostro);border-radius:0;padding:.45rem .6rem;max-width:100%}
+input[type=checkbox],input[type=radio]{width:1.1rem;height:1.1rem;accent-color:var(--inchiostro);padding:0}
+input:not([type=checkbox]):not([type=radio]):not([type=submit]):not([type=number]),select{min-width:min(18rem,100%)}
+input[type=number]{width:6rem}
 textarea{width:100%;min-height:6rem}
-input:focus,select:focus,textarea:focus,button:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-button,input[type=submit],.button{display:inline-block;font:inherit;font-weight:600;background:var(--acc);color:var(--acc-ink);border:0;border-radius:8px;padding:.5rem 1rem;cursor:pointer;text-decoration:none;margin:.2rem .3rem .2rem 0}
-button:hover,input[type=submit]:hover,.button:hover{filter:brightness(1.08)}
-button[value=reject],button.secondary,button[name=action][value=save]{background:transparent;color:var(--acc);border:1px solid var(--acc)}
-button:disabled{opacity:.5;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--giallo);outline-offset:2px}
+button,input[type=submit],.button{display:inline-block;font:600 .95rem var(--din);background:var(--inchiostro);color:var(--carta);border:2px solid var(--inchiostro);border-radius:0;padding:.45rem 1rem;cursor:pointer;text-decoration:none;margin:.2rem .3rem .2rem 0}
+button:hover,.button:hover{background:transparent;color:var(--inchiostro)}
+button[value=reject],button[value=save],button.secondario{background:transparent;color:var(--inchiostro)}
+button[value=reject]{border-color:var(--rosso);color:var(--rosso)}
+button:disabled{opacity:.45;cursor:not-allowed}
 form{margin:0 0 1rem}
-form p{margin:.5rem 0}
-table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;margin:0 0 1.2rem;font-size:.95rem;display:block;overflow-x:auto}
+form p{margin:.45rem 0}
+
+/* tabelle: come una distinta */
+table{width:100%;border-collapse:collapse;background:var(--foglio);border:1px solid var(--filo);margin:0 0 1.2rem;font-size:.95rem;display:block;overflow-x:auto}
 @media (min-width:700px){table{display:table}}
-th,td{padding:.55rem .7rem;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
-th{background:var(--acc-soft);font-weight:600;white-space:nowrap}
+th,td{padding:.5rem .7rem;text-align:left;vertical-align:top;border-bottom:1px solid var(--filo)}
+th{font:600 .9rem var(--din);border-bottom:2px solid var(--inchiostro);white-space:nowrap}
+td{font-variant-numeric:tabular-nums}
 tr:last-child td{border-bottom:0}
-tbody tr:hover td{background:var(--acc-soft)}
-ul,ol{padding-left:1.3rem}
-li{margin:.2rem 0}
-main>p>strong:only-child,.flash{display:block;background:var(--acc-soft);border-left:4px solid var(--acc);padding:.6rem .9rem;border-radius:6px}
-.error,.warning,.avviso{background:var(--warn-soft);border-left:4px solid var(--warn);padding:.6rem .9rem;border-radius:6px}
-code,pre{font-family:ui-monospace,Consolas,monospace;font-size:.9em;background:var(--acc-soft);border-radius:4px;padding:.1rem .3rem}
+
+/* messaggi */
+main>p:not(.stato)>strong:only-child,.flash{display:block;background:var(--giallo-tenue);border-left:4px solid var(--giallo);padding:.6rem .9rem}
+.error,.errore,.avviso,.warning{display:block;background:var(--rosso-tenue);border-left:4px solid var(--rosso);padding:.6rem .9rem}
+.stato strong{background:var(--giallo-tenue);border-bottom:2px solid var(--giallo);padding:.05rem .4rem;font-family:var(--din)}
+.mio{background:var(--giallo-tenue);padding:.05rem .35rem}
+.da-scegliere{border:2px dashed var(--rosso)!important}
+.partita{background:var(--foglio);border:1px solid var(--inchiostro);padding:.3rem .6rem;margin:.4rem 0}
+code,pre{font-family:ui-monospace,Consolas,monospace;font-size:.9em}
 img{max-width:100%;height:auto}
-@media (max-width:600px){body>main{margin-top:1rem}h1{font-size:1.4rem}nav.menu form{margin-left:0}th,td{padding:.45rem .5rem}}
-@media print{body{background:#fff;color:#000}body>header,nav,button,form,.noprint{display:none!important}main>*{box-shadow:none!important;border-color:#ccc!important}}
+
+/* tavola della giornata: blocchi affiancati, pause tratteggiate come una sezione */
+.giornata{display:flex;border:2px solid var(--inchiostro);background:var(--foglio);margin:0 0 1rem}
+.giornata .blocco{flex:1 1 0;min-width:0;padding:.7rem .9rem;border-right:1px solid var(--filo)}
+.giornata .blocco:last-child{border-right:0}
+.giornata .blocco p{margin:.2rem 0}
+.giornata .ora{font:600 .95rem var(--din)}.giornata .ora span{font-weight:400;color:var(--tenue)}
+.giornata .blocco{min-height:5.5rem}
+.giornata .vuoto{background:linear-gradient(var(--giallo-tenue),var(--giallo-tenue)) left bottom/100% 4px no-repeat}
+.giornata .pausa{flex:0 0 1.6rem;border-right:1px solid var(--filo);background:repeating-linear-gradient(45deg,var(--filo) 0 1px,transparent 1px 7px);position:relative}
+.giornata .pausa span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-90deg);font:500 .75rem var(--din);color:var(--tenue);white-space:nowrap;background:var(--foglio);padding:0 .3rem}
+.giornata .dati{color:var(--tenue);font-size:.88rem}
+ol.passi{padding-left:1.4rem}ol.passi li{margin:.35rem 0;max-width:72ch}
+.stato strong+strong{margin-left:.2rem}
+
+/* attività e righello dei posti */
+.attivita h2{margin:0 0 .3rem}
+.attivita .dati{color:var(--tenue);font-size:.92rem}
+.sessioni{list-style:none;padding:0;margin:.6rem 0 0}
+.sessioni li{display:grid;grid-template-columns:minmax(9rem,auto) minmax(8rem,1fr) auto auto;gap:.4rem 1rem;align-items:center;padding:.55rem 0;border-top:1px dashed var(--filo)}
+.sessioni .quando{font:600 .95rem var(--din)}
+.sessioni form{margin:0}.sessioni button{margin:0}
+.righello{position:relative;height:1.1rem;border:1px solid var(--inchiostro);background:var(--foglio);
+background-image:repeating-linear-gradient(90deg,transparent 0 calc(var(--passo,10%) - 2px),var(--inchiostro) calc(var(--passo,10%) - 2px) var(--passo,10%));background-size:100% 55%;background-repeat:no-repeat;background-position:bottom}
+.righello::before{content:"";position:absolute;inset:0 auto 0 0;width:var(--pieno,0%);background:var(--inchiostro);transition:width .4s}
+.seats{font:600 .95rem var(--din);white-space:nowrap;font-variant-numeric:tabular-nums}
+.seats.pochi{color:var(--rosso)}
+.seats.cambiato{animation:lampo 1.2s}
+@keyframes lampo{0%{background:var(--giallo)}100%{background:transparent}}
+
+/* telefono */
+@media (max-width:860px){
+.telaio{display:block;padding:1rem 1rem 3rem}
+.menu-apri{display:inline-block;margin-left:auto;font:600 .95rem var(--din);border:1px solid currentColor;padding:.3rem .8rem;cursor:pointer}
+.barra form{margin-left:.5rem}
+nav.menu{display:none;position:static;background:var(--foglio);border:2px solid var(--inchiostro);padding:1rem;margin:0 0 1rem}
+.menu-toggle:checked~.telaio nav.menu{display:flex}
+.cartiglio{grid-template-columns:1fr}
+.cartiglio dl{border-left:0;border-top:2px solid var(--inchiostro);grid-template-columns:repeat(auto-fit,minmax(8rem,1fr))}
+.cartiglio dl div{border-bottom:0;border-right:1px solid var(--filo)}
+.cartiglio h1,h1{font-size:1.55rem}
+.sessioni li{grid-template-columns:1fr auto}
+.sessioni .righello{grid-column:1/-1}
+.giornata{flex-direction:column}.giornata .blocco{border-right:0;border-bottom:1px solid var(--filo)}.giornata .pausa{flex-basis:1.4rem;border-right:0;border-bottom:1px solid var(--filo)}.giornata .pausa span{transform:translate(-50%,-50%)}
+.anno{display:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media print{body{background:#fff;color:#000}.barra,nav.menu,.menu-apri,button,form,.noprint{display:none!important}.telaio{display:block;padding:0}}
 </style>
 </head><body>
 <style>
-.demo-bar{background:#09332b;color:#fff;font-size:.85rem;padding:.45rem 1rem;display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;justify-content:center}
-.demo-bar select{min-width:0;color:#1c2521;background:#fff;padding:.2rem .4rem;font-size:.85rem}
+.demo-bar{background:#f2c230;color:#16324f;font:600 .85rem var(--din);padding:.4rem 1rem;display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;justify-content:center}
+.demo-bar select{min-width:0;padding:.15rem .4rem;font-size:.85rem;background:#fff;color:#16324f;border:1px solid #16324f}
 .page{display:none}.page.on{display:block}
-.seats{font-weight:700}.seats.low{color:var(--warn)}.seats.full{color:var(--muted);text-decoration:line-through}
-.pill{display:inline-block;font-size:.78rem;padding:.05rem .55rem;border-radius:999px;background:var(--acc-soft);color:var(--acc);font-weight:600}
-.pill.warn{background:var(--warn-soft);color:var(--warn)}
-.grid{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr))}
-.kpi{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:.9rem 1rem;box-shadow:var(--shadow)}
-.kpi b{display:block;font-size:1.6rem;color:var(--acc)}
-.bracket{display:flex;gap:1.2rem;overflow-x:auto;padding:.5rem 0}
+.kpis{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));margin:0 0 1rem}
+.kpis>div{background:var(--foglio);border:1px solid var(--filo);padding:.7rem .9rem}
+.kpis b{display:block;font:600 1.6rem var(--din)}
+.bracket{display:flex;gap:1.4rem;overflow-x:auto;padding:.3rem 0 1rem}
 .round{display:flex;flex-direction:column;justify-content:space-around;gap:.8rem;min-width:11rem}
-.match{background:var(--card);border:1px solid var(--line);border-radius:8px;overflow:hidden;box-shadow:var(--shadow)}
-.match div{display:flex;justify-content:space-between;padding:.35rem .6rem;border-bottom:1px solid var(--line)}
-.match div:last-child{border-bottom:0}.match .win{font-weight:700;color:var(--acc)}
-.live{animation:pulse 1.5s infinite}@keyframes pulse{50%{opacity:.4}}
+.round>small{font-family:var(--din)}
+.match{background:var(--foglio);border:1px solid var(--inchiostro)}
+.match div{display:flex;justify-content:space-between;padding:.3rem .6rem;border-bottom:1px solid var(--filo);font-family:var(--din)}
+.match div:last-child{border-bottom:0}.match .win{font-weight:700;background:var(--giallo-tenue)}
+.inco{font:600 .8rem var(--din);color:var(--rosso)}
 </style>
-<div class="demo-bar">DEMO del sito (dati di esempio) · vedi come:
+<div class="demo-bar">Demo con dati di prova · Vedi il sito come
   <select id="role" onchange="setRole(this.value)">
     <option value="allievo">Allievo</option><option value="docente">Docente</option><option value="relatore">Relatore</option>
     <option value="resp_ga">Responsabile GA</option><option value="resp_tornei">Responsabile tornei</option><option value="resp_sito">Responsabile sito</option><option value="ospite">Non registrato</option>
   </select></div>
-<header><p class="site-title"><strong>Portale CPT Trevano</strong> <small>· anno scolastico 2026-2027</small></p><nav class="menu" id="menu"></nav></header>
-<main>
+<input type="checkbox" id="menu-toggle" class="menu-toggle">
+<header class="barra"><a class="marchio" href="#" onclick="go(ROLE[role][0]);return false"><span class="sigla">CPT</span><span>Portale CPT Trevano <span class="anno">anno scolastico 2026-2027</span></span></a><label class="menu-apri" for="menu-toggle">Menu</label><form id="esci" onsubmit="setRole('ospite');return false"><button>Esci</button></form></header>
+<div class="telaio">
+<nav class="menu" id="menu" aria-label="Menu principale"></nav>
+<main id="contenuto">
 
-<section class="page" id="p-login">
-<h1>Accedi</h1>
-<form onsubmit="setRole('allievo');return false"><label>ID</label><input placeholder="es. abc123@student.edu.ti.ch"><label>Password</label><input type="password"><p><button>Accedi</button></p></form>
+<section class="page" id="p-login" data-title="Accedi">
+<form onsubmit="setRole('allievo');return false"><label>ID</label><input value="mrossi@student.edu.ti.ch"><label>Password</label><input type="password" value="12345678"><p><button>Accedi</button></p></form>
 <p><a href="#" onclick="go('registrazione');return false">Registrati</a> · <a href="#">Password dimenticata?</a></p>
 </section>
 
-<section class="page" id="p-registrazione">
-<h1>Registrazione allievi</h1>
-<form onsubmit="return false">
-<p class="muted">Passo 1 di 2: inserisci il tuo ID scolastico e il codice generale che ti ha dato la scuola. Ti arriva per mail un codice personale.</p>
-<label>ID (mail scolastica)</label><input placeholder="abc123@student.edu.ti.ch"><label>Codice generale</label><input placeholder="codice uguale per tutti">
-<p><button>Ricevi il codice personale</button></p></form>
-<form onsubmit="return false"><p class="muted">Passo 2 di 2: codice personale ricevuto per mail e scelta della password.</p>
-<label>Codice personale</label><input placeholder="8 cifre"><label>Password</label><input type="password"><p><button>Attiva l'account</button></p></form>
-<p class="muted">Docenti e relatori entrano solo con un link d'invito personale.</p>
+<section class="page" id="p-registrazione" data-title="Registrazione">
+<form onsubmit="return false"><h2>1. Il tuo ID</h2><p>Inserisci l'ID della scuola e il codice generale dato in classe. Ti arriva per mail un codice personale.</p>
+<label>ID (mail scolastica)</label><input value="mrossi@student.edu.ti.ch"><label>Codice generale</label><input value="GA2027"><p><button>Ricevi il codice personale</button></p></form>
+<form onsubmit="return false"><h2>2. Scegli la password</h2><label>Codice personale (dalla mail)</label><input value="48213907"><label>Password</label><input type="password" value="12345678"><p><button>Attiva l'account</button></p></form>
+<p class="muted">Docenti e relatori entrano solo con il link d'invito che ricevono.</p>
 </section>
 
-<section class="page" id="p-home">
-<h1>Giornate Autogestite 2027</h1>
-<div class="grid">
-<div class="kpi"><small>Data</small><b>21 aprile 2027</b>mercoledì</div>
-<div class="kpi"><small>Iscrizioni</small><b id="kpiState">Aperte a tutti</b>chi arriva prima prende il posto</div>
-<div class="kpi"><small>Le mie attività</small><b>3 / 4</b><a href="#" onclick="go('programma');return false">Il mio programma</a></div>
-</div>
-<section><h2>Come funziona</h2><ul>
-<li>Prima si iscrivono gli organizzatori di attività approvate, poi le iscrizioni si aprono a tutti.</li>
-<li>Ogni blocco puoi scegliere un'attività. I posti liberi si aggiornano in tempo reale.</li>
-<li>Chi non si iscrive viene assegnato a caso nei posti liberi.</li></ul>
-<p><a class="button" href="#" onclick="go('attivita');return false">Vedi le attività</a></p></section>
+<section class="page" id="p-home" data-title="Giornate autogestite 2027">
+<p class="stato">Iscrizioni: <strong id="statoHome">Aperte a tutti</strong></p>
+<p class="stato">Date delle GA: <strong>21.04.2027</strong></p>
+<h2>La mia giornata</h2>
+<div class="giornata" id="giornataHome"></div>
+<p>Attività scelte: <strong id="nScelte">3</strong> — <a href="#" onclick="go('programma');return false">il mio programma</a></p>
+<p><a class="button" href="#" onclick="go('attivita');return false">Vedi le attività</a></p>
+<h2>Come funziona</h2>
+<ol class="passi"><li>Prima si iscrivono gli organizzatori di attività approvate.</li>
+<li>Poi le iscrizioni si aprono a tutti: chi arriva prima prende il posto. Una sola attività per blocco.</li>
+<li>Alla chiusura, chi ha ancora blocchi liberi viene assegnato a caso a un'attività con posti.</li></ol>
 </section>
 
-<section class="page" id="p-attivita">
-<h1>Attività GA</h1>
-<form onsubmit="return false"><label>Filtra</label>
-<select><option>Tutti i blocchi</option><option>Blocco 1 · 8:30–10:00</option><option>Blocco 2 · 10:15–11:45</option><option>Blocco 3 · 12:45–14:15</option><option>Blocco 4 · 14:30–16:00</option></select>
-<select><option>Tutti i tipi</option><option>Sport</option><option>Laboratorio</option><option>Gioco</option></select>
-<input placeholder="Cerca per nome"> <label style="display:inline-flex;gap:.4rem;font-weight:400"><input type="checkbox"> solo con posti liberi</label></form>
-<p><span class="pill live">● in tempo reale</span> <span class="muted">i posti cambiano mentre gli altri si iscrivono</span></p>
-<table><thead><tr><th>Attività</th><th>Blocco</th><th>Aula</th><th>Posti liberi</th><th></th></tr></thead><tbody id="actRows"></tbody></table>
+<section class="page" id="p-attivita" data-title="Attività">
+<p class="stato">Iscrizioni: <strong>Aperte a tutti</strong></p>
+<form onsubmit="return false"><p><select><option>Tutti i blocchi</option><option>Blocco 1 · 8:30–10:00</option><option>Blocco 2 · 10:15–11:45</option><option>Blocco 3 · 12:45–14:15</option><option>Blocco 4 · 14:30–16:00</option></select>
+<select><option>Tutte le aule</option><option>Palestra doppia</option><option>344</option></select>
+<input placeholder="Cerca titolo, descrizione, persona"> <button>Filtra</button></p></form>
+<div id="elenco"></div>
 </section>
 
-<section class="page" id="p-programma">
-<h1>Il mio programma – 21 aprile 2027</h1>
-<table><thead><tr><th>Blocco</th><th>Orario</th><th>Attività</th><th>Aula</th></tr></thead><tbody>
-<tr><td>Blocco 1</td><td>8:30–10:00</td><td>Unihockey</td><td>Palestra doppia</td></tr>
-<tr><td>Blocco 2</td><td>10:15–11:45</td><td>Lezione sull'animazione</td><td>344</td></tr>
-<tr><td>Pranzo</td><td>11:45–12:45</td><td class="muted">—</td><td></td></tr>
-<tr><td>Blocco 3</td><td>12:45–14:15</td><td>Macramè / pomeriggio creativo</td><td>124</td></tr>
-<tr><td>Blocco 4</td><td>14:30–16:00</td><td><span class="pill warn">da scegliere</span> altrimenti assegnazione casuale</td><td></td></tr>
-</tbody></table><p><button onclick="window.print()">Stampa il programma</button></p>
+<section class="page" id="p-programma" data-title="Il mio programma">
+<h2>21.04.2027</h2><div class="giornata" id="giornataProg"></div>
+<p><button onclick="window.print()">Stampa il programma</button></p>
 </section>
 
-<section class="page" id="p-proponi">
-<h1>Proponi un'attività</h1>
+<section class="page" id="p-proponi" data-title="Proponi attività">
 <form onsubmit="alert('Proposta inviata: ora la vede il Responsabile GA.');return false">
-<label>Nome dell'attività</label><input placeholder="es. Torneo di scacchi">
-<label>Breve spiegazione</label><textarea placeholder="Cosa si fa e a chi si rivolge"></textarea>
-<label>Blocco di prima scelta</label><select><option>Blocco 1 · 8:30–10:00</option><option>Blocco 2 · 10:15–11:45</option><option>Blocco 3 · 12:45–14:15</option><option>Blocco 4 · 14:30–16:00</option></select>
-<label>Blocco di seconda scelta</label><select><option>Blocco 2 · 10:15–11:45</option><option>Blocco 3 · 12:45–14:15</option></select>
+<label>Nome dell'attività</label><input value="Torneo di scacchi a squadre">
+<label>Breve spiegazione</label><textarea>Squadre da 4, partite da 15 minuti. Si impara anche da zero: spieghiamo le regole all'inizio.</textarea>
+<label>Blocco di prima scelta</label><select><option>Blocco 2 · 10:15–11:45</option></select>
+<label>Blocco di seconda scelta</label><select><option>Blocco 3 · 12:45–14:15</option></select>
 <label>Durata</label><select><option>1 blocco</option><option>2 blocchi di fila</option></select>
-<label><input type="checkbox"> Si può ripetere due volte (iscritti diversi)</label>
-<label>Partecipanti min / max</label><input type="number" value="5" style="min-width:6rem"> <input type="number" value="20" style="min-width:6rem">
-<label>Aula o spazio preferito</label><select><option>Palestra</option><option>Aula con lavagna</option><option>Aula informatica</option><option>All'aperto</option></select>
-<label>Materiali che ti servono</label><input placeholder="es. proiettore, 10 sedie, palloni">
+<label><input type="checkbox" checked> Si può ripetere due volte, con iscritti diversi</label>
+<label>Partecipanti min e max</label><input type="number" value="8"> <input type="number" value="16">
+<label>Aula preferita</label><select><option>413 (aula con tavoli)</option></select>
+<label>Materiali</label><input value="8 scacchiere, 8 orologi">
 <p><button>Invia la proposta</button></p></form>
 </section>
 
-<section class="page" id="p-approvazione">
-<h1>Approvazione attività</h1>
-<p class="muted">Carico per blocco: B1 6 · B2 9 · B3 4 · B4 2 — scegli i blocchi per bilanciare.</p>
-<section><h2>Scacchi a squadre <span class="pill">proposta</span></h2>
-<p>Proposta da un allievo (I3BB) · 1ª scelta Blocco 2, 2ª scelta Blocco 3 · 8–16 partecipanti · Materiali: 8 scacchiere</p>
-<form onsubmit="return false"><label>Blocco definitivo</label><select><option>Blocco 3 · 12:45–14:15</option><option>Blocco 2</option></select><label>Aula</label><select><option>413</option><option>124</option></select>
-<p><button>Approva</button> <button value="save">Salva modifiche</button> <input placeholder="Motivo del rifiuto" style="min-width:12rem"> <button value="reject">Rifiuta</button></p></form></section>
-<p><a class="button" href="#">Scarica materiali (CSV)</a></p>
+<section class="page" id="p-mia" data-title="La mia attività">
+<h2>Macramè e pomeriggio creativo <small class="pill">approvata</small></h2>
+<p class="dati">Blocco 3 · 12:45–14:15 · Aula 124</p>
+<table><thead><tr><th>Iscritto</th><th>Classe</th></tr></thead><tbody>
+<tr><td>Rossi Marco</td><td>D2DIC</td></tr><tr><td>Bianchi Sara</td><td>C1AC</td></tr><tr><td>Keller Luca</td><td>I2AA</td></tr><tr><td>Moretti Giulia</td><td>D1AA</td></tr><tr><td>Fontana Elia</td><td>E3AA</td></tr></tbody></table>
+<form onsubmit="return false"><label>Posti massimi</label><input type="number" value="14"> <button>Salva</button></form>
 </section>
 
-<section class="page" id="p-gestione">
-<h1>Gestione GA</h1>
-<div class="grid"><div class="kpi"><small>Attività approvate</small><b>21</b></div><div class="kpi"><small>Allievi iscritti</small><b>247 / 328</b></div><div class="kpi"><small>Presenze mancanti</small><b>3</b>attività</div></div>
-<section><h2>Iscrizioni</h2><p>Stato attuale: <span class="pill" id="stato">Aperte a tutti</span></p>
+<section class="page" id="p-approvazione" data-title="Approvazione">
+<p class="muted">Carico dei blocchi: Blocco 1 6 attività, Blocco 2 9, Blocco 3 4, Blocco 4 2.</p>
+<article class="riquadro"><h2>Torneo di scacchi a squadre</h2>
+<p>Proposta da Rossi Marco (D2DIC). Prima scelta Blocco 2, seconda Blocco 3. Da 8 a 16 partecipanti. Materiali: 8 scacchiere, 8 orologi.</p>
+<form onsubmit="return false"><label>Blocco definitivo</label><select><option>Blocco 3 · 12:45–14:15 (4 attività, 82 posti)</option></select>
+<label>Aula</label><select><option>413</option></select>
+<p><button>Approva</button> <button value="save">Salva modifiche</button></p>
+<p><input placeholder="Motivo del rifiuto"> <button value="reject">Rifiuta</button></p></form></article>
+<h2>Materiali richiesti</h2>
+<table><thead><tr><th>Attività</th><th>Organizzatore</th><th>Materiali</th></tr></thead><tbody>
+<tr><td>Unihockey</td><td>Ferrari Nico</td><td>Porte e bastoni (già in palestra)</td></tr>
+<tr><td>Macramè e pomeriggio creativo</td><td>Martini Chiara</td><td>Sedie e banchi</td></tr></tbody></table>
+</section>
+
+<section class="page" id="p-gestione" data-title="Gestione GA">
+<div class="kpis"><div><small>Attività approvate</small><b>21</b></div><div><small>Allievi con programma completo</small><b>247 su 328</b></div><div><small>Presenze da segnare</small><b>3 attività</b></div></div>
+<section><h2>Iscrizioni</h2><p class="stato">Stato attuale: <strong id="stato">Aperte a tutti</strong></p>
 <form onsubmit="return false"><select id="selStato"><option>Chiuse</option><option>Solo organizzatori</option><option selected>Aperte a tutti</option></select> <button onclick="document.getElementById('stato').textContent=document.getElementById('selStato').value">Imposta lo stato</button></form>
-<p><button onclick="alert('Parte UNA mail a tutti gli allievi e docenti: «Sono aperte le iscrizioni alle GA».')">Apri le iscrizioni e avvisa tutti</button></p></section>
-<section><h2>Assegnazione casuale</h2><p>81 allievi senza attività in qualche blocco · posti liberi: 96</p>
+<p><button onclick="alert('Parte una sola mail a tutti gli allievi e docenti: «Sono aperte le iscrizioni alle GA».')">Apri le iscrizioni e avvisa tutti</button></p></section>
+<section><h2>Assegnazione casuale</h2><p>81 allievi hanno ancora blocchi liberi. Posti disponibili: 96.</p>
 <p><button>Anteprima</button> <button>Assegna a caso</button> <button value="save">Annulla le assegnazioni</button></p></section>
-<section><h2>Esportazioni</h2><p><a class="button" href="#">Attività (Excel)</a> <a class="button" href="#">Presenze (Excel)</a> <a class="button" href="#">Allievi senza iscrizione (CSV)</a></p></section>
 <section><h2>Presenze – Unihockey, Blocco 1</h2><table><thead><tr><th>Allievo</th><th>Classe</th><th>Presente</th></tr></thead><tbody>
-<tr><td>Allievo A</td><td>E3AA</td><td><input type="checkbox" checked></td></tr><tr><td>Allievo B</td><td>I2AA</td><td><input type="checkbox" checked></td></tr><tr><td>Allievo C</td><td>D2DIC</td><td><input type="checkbox"></td></tr></tbody></table></section>
+<tr><td>Rossi Marco</td><td>D2DIC</td><td><input type="checkbox" checked></td></tr><tr><td>Keller Luca</td><td>I2AA</td><td><input type="checkbox" checked></td></tr><tr><td>Fontana Elia</td><td>E3AA</td><td><input type="checkbox"></td></tr></tbody></table></section>
+<section><h2>Esportazioni</h2><p><a class="button" href="#">Attività (Excel)</a> <a class="button" href="#">Presenze (Excel)</a> <a class="button" href="#">Allievi senza iscrizione (CSV)</a></p></section>
 </section>
 
-<section class="page" id="p-tornei">
-<h1>Torneo di calcio GA 2027 <span class="pill live">● risultati in diretta</span></h1>
-<p class="muted">8 squadre · eliminazione diretta · Campo A e Campo B · arbitri assegnati</p>
+<section class="page" id="p-tornei" data-title="Torneo di calcio GA 2027">
+<p class="dati">8 squadre, eliminazione diretta. Campo A e Campo B. Risultati in diretta.</p>
 <h2>Tabellone</h2>
 <div class="bracket">
 <div class="round"><small>Quarti</small>
@@ -183,48 +272,86 @@ img{max-width:100%;height:auto}
 <div class="round"><small>Semifinali</small>
 <div class="match"><div><span>Gli Ingegneri</span><b id="s1">1</b></div><div><span>I4BD Stars</span><b id="s2">1</b></div></div>
 <div class="match"><div><span>Elettro Boys</span><b>–</b></div><div><span>Atletico 113</span><b>–</b></div></div></div>
-<div class="round"><small>Finale</small><div class="match"><div><span>?</span><b>–</b></div><div><span>?</span><b>–</b></div></div></div>
+<div class="round"><small>Finale</small><div class="match"><div><span>da decidere</span><b>–</b></div><div><span>da decidere</span><b>–</b></div></div></div>
 </div>
 <h2>Prossime partite</h2>
 <table><thead><tr><th>Ora</th><th>Campo</th><th>Partita</th><th>Arbitro</th></tr></thead><tbody>
-<tr><td>16:20</td><td>Campo A</td><td>Gli Ingegneri – I4BD Stars <span class="pill live">in corso</span></td><td>Docente</td></tr>
-<tr><td>16:20</td><td>Campo B</td><td>Elettro Boys – Atletico 113</td><td>Docente</td></tr>
+<tr><td>16:20</td><td>Campo A</td><td><span class="mio">Gli Ingegneri – I4BD Stars</span> <span class="inco">in corso</span></td><td>Prof. Lepori</td></tr>
+<tr><td>16:20</td><td>Campo B</td><td>Elettro Boys – Atletico 113</td><td>Prof.ssa Rusconi</td></tr>
 <tr><td>17:00</td><td>Campo A</td><td>Finale</td><td>da assegnare</td></tr></tbody></table>
-<p class="muted">Anche gironi all'italiana, gironi + eliminazione, classifica automatica con spareggi, vista proiettore per lo schermo grande e stampa del tabellone.</p>
+<h2>Classifica marcatori</h2>
+<table><thead><tr><th>Giocatore</th><th>Squadra</th><th>Gol</th></tr></thead><tbody>
+<tr><td>Keller Luca</td><td>Gli Ingegneri</td><td>4</td></tr><tr><td>Fontana Elia</td><td>Elettro Boys</td><td>3</td></tr><tr><td>Rossi Marco</td><td>I4BD Stars</td><td>2</td></tr></tbody></table>
 </section>
 
-<section class="page" id="p-utenti">
-<h1>Utenti e ruoli</h1>
+<section class="page" id="p-mie" data-title="Le mie partite">
+<table><thead><tr><th>Ora</th><th>Campo</th><th>Partita</th></tr></thead><tbody>
+<tr><td>16:20</td><td>Campo A</td><td><span class="mio">Gli Ingegneri – I4BD Stars</span> <span class="inco">in corso</span></td></tr></tbody></table>
+</section>
+
+<section class="page" id="p-utenti" data-title="Utenti">
 <form onsubmit="return false"><input placeholder="Nome o ID"> <button>Cerca</button></form>
 <table><thead><tr><th>Utente</th><th>Ruoli</th><th>Aggiungi ruolo</th></tr></thead><tbody>
-<tr><td>Allievo A<br><small>abc123@student.edu.ti.ch</small></td><td><span class="pill">Allievo</span> <span class="pill">Organizzatore</span></td><td><select><option>Responsabile GA</option><option>Responsabile tornei</option></select> <button>Aggiungi</button></td></tr>
-<tr><td>Docente B<br><small>docente@edu.ti.ch</small></td><td><span class="pill">Docente</span></td><td><select><option>Responsabile GA</option></select> <button>Aggiungi</button></td></tr>
-<tr><td>Relatore C<br><small>associazione@esempio.ch</small></td><td><span class="pill">Relatore</span></td><td><select><option>Docente</option></select> <button>Aggiungi</button></td></tr>
-</tbody></table>
-<section><h2>Inviti per docenti e relatori</h2><form onsubmit="return false"><label>E-mail</label><input placeholder="nome@esempio.ch"><select><option>Relatore</option><option>Docente</option></select> <button>Crea link d'invito</button></form><p class="muted">Il link vale una sola volta per 14 giorni e porta già il ruolo.</p></section>
-<section><h2>Impostazioni</h2><p>Anno 2026-2027 (corrente) · Giorno GA 21.04.2027 · Blocchi orari modificabili · QR code del sito per le locandine</p></section>
+<tr><td>Rossi Marco<br><small>mrossi@student.edu.ti.ch</small></td><td>Allievo</td><td><select><option>Responsabile GA</option><option>Responsabile tornei</option></select> <button>Aggiungi</button></td></tr>
+<tr><td>Lepori Andrea<br><small>andrea.lepori@edu.ti.ch</small></td><td>Docente</td><td><select><option>Responsabile GA</option></select> <button>Aggiungi</button></td></tr>
+<tr><td>Associazione Scacchi Lugano<br><small>info@scacchi-lugano.ch</small></td><td>Relatore</td><td><select><option>Docente</option></select> <button>Aggiungi</button></td></tr></tbody></table>
 </section>
 
-</main>
+<section class="page" id="p-inviti" data-title="Inviti">
+<form onsubmit="return false"><label>E-mail</label><input value="info@scacchi-lugano.ch"><label>Ruolo</label><select><option>Relatore</option><option>Docente</option></select><p><button>Crea link d'invito</button></p></form>
+<p class="muted">Il link vale una sola volta per 14 giorni e porta già il ruolo.</p>
+</section>
+
+<section class="page" id="p-impostazioni" data-title="Impostazioni">
+<h2>Anno scolastico</h2><table><tbody><tr><td>2026-2027</td><td><strong>corrente</strong></td></tr></tbody></table>
+<h2>Giornate GA</h2><p>21.04.2027</p>
+<h2>Blocchi orari</h2><table><thead><tr><th>Nome</th><th>Inizio</th><th>Fine</th></tr></thead><tbody>
+<tr><td>Blocco 1</td><td>08:30</td><td>10:00</td></tr><tr><td>Blocco 2</td><td>10:15</td><td>11:45</td></tr><tr><td>Pranzo</td><td>11:45</td><td>12:45</td></tr><tr><td>Blocco 3</td><td>12:45</td><td>14:15</td></tr><tr><td>Blocco 4</td><td>14:30</td><td>16:00</td></tr></tbody></table>
+</section>
+
+</main></div>
 <script>
-const PAGES={login:'Accedi',registrazione:'Registrati',home:'Home',attivita:'Attività',programma:'Il mio programma',proponi:'Proponi attività',approvazione:'Approvazione',gestione:'Gestione GA',tornei:'Tornei',utenti:'Utenti e impostazioni'};
-const ROLE={ospite:['login','registrazione'],allievo:['home','attivita','programma','proponi','tornei'],docente:['home','attivita','programma','proponi','tornei'],relatore:['home','proponi','tornei'],
- resp_ga:['home','attivita','approvazione','gestione','tornei'],resp_tornei:['home','attivita','tornei'],resp_sito:['home','attivita','programma','proponi','approvazione','gestione','tornei','utenti']};
-let cur='home';
-function setRole(r){document.getElementById('role').value=r;const m=document.getElementById('menu');m.innerHTML='';
- ROLE[r].forEach(p=>{const a=document.createElement('a');a.href='#';a.textContent=PAGES[p];a.onclick=e=>{e.preventDefault();go(p)};m.appendChild(a)});
- if(r!=='ospite'){const b=document.createElement('button');b.textContent='Esci';b.onclick=()=>setRole('ospite');m.appendChild(b)}
- go(ROLE[r].includes(cur)?cur:ROLE[r][0])}
-function go(p){cur=p;document.querySelectorAll('.page').forEach(s=>s.classList.toggle('on',s.id==='p-'+p));window.scrollTo(0,0)}
-const ACT=[['Unihockey','Blocco 1','Palestra doppia',20,7],['Rocket League','Blocco 1–2','423',33,12],['Attività sul ritmo','Blocco 1','222',20,3],['Lezione sull\'animazione','Blocco 2','344',15,5],
- ['Pallavolo','Blocco 2','Palestra doppia',20,0],['Combattimento medievale','Blocco 3','Giardino',10,4],['Macramè / pomeriggio creativo','Blocco 3','124',14,9],['Arco','Blocco 3','Giardino',9,1],['Giochi da tavolo','Blocco 4','413',10,6]];
-function rows(){document.getElementById('actRows').innerHTML=ACT.map((a,i)=>{const f=a[4],c=f===0?'full':f<=3?'low':'';
- return `<tr><td><b>${a[0]}</b></td><td>${a[1]}</td><td>${a[2]}</td><td><span class="seats ${c}">${f===0?'completo':f+' / '+a[3]}</span></td><td>${f?`<button onclick="iscr(${i})">Iscriviti</button>`:''}</td></tr>`}).join('')}
-function iscr(i){ACT[i][4]--;rows();alert('Iscritto a «'+ACT[i][0]+'». Il posto è già sparito anche sugli altri schermi.')}
-rows();
-setInterval(()=>{const i=Math.floor(Math.random()*ACT.length);if(ACT[i][4]>0&&Math.random()<.5){ACT[i][4]--;rows()}},4000);
-setInterval(()=>{const e=document.getElementById(Math.random()<.5?'s1':'s2');if(Math.random()<.3)e.textContent=+e.textContent+1},6000);
-setRole('allievo');
+const PAGES={login:'Accedi',registrazione:'Registrati',home:'Home',attivita:'Attività',programma:'Il mio programma',proponi:'Proponi attività',mia:'La mia attività',tornei:'Tornei',mie:'Le mie partite',approvazione:'Approvazione',gestione:'Gestione GA',utenti:'Utenti',inviti:'Inviti',impostazioni:'Impostazioni'};
+const GROUP={attivita:'Giornate autogestite',programma:'Giornate autogestite',proponi:'Giornate autogestite',mia:'Giornate autogestite',tornei:'Tornei',mie:'Tornei',approvazione:'Gestione',gestione:'Gestione',utenti:'Amministrazione',inviti:'Amministrazione',impostazioni:'Amministrazione'};
+const ROLE={ospite:['login','registrazione'],allievo:['home','attivita','programma','proponi','mia','tornei','mie'],docente:['home','attivita','programma','proponi','tornei','mie'],relatore:['home','proponi','mia','tornei'],
+ resp_ga:['home','attivita','tornei','approvazione','gestione'],resp_tornei:['home','attivita','tornei','mie'],resp_sito:['home','attivita','programma','proponi','mia','tornei','mie','approvazione','gestione','utenti','inviti','impostazioni']};
+let role='allievo',cur='home';
+function setRole(r){role=r;document.getElementById('role').value=r;document.getElementById('esci').style.display=r==='ospite'?'none':'';go(ROLE[r].includes(cur)?cur:ROLE[r][0])}
+function menu(){const groups={};ROLE[role].forEach(p=>{const g=GROUP[p]||'';(groups[g]=groups[g]||[]).push(p)});
+ document.getElementById('menu').innerHTML=Object.entries(groups).map(([g,ps])=>{const ul='<ul>'+ps.map(p=>`<li><a href="#" ${p===cur?'aria-current="page"':''} onclick="go('${p}');return false">${PAGES[p]}</a></li>`).join('')+'</ul>';return g?`<div><h2>${g}</h2>${ul}</div>`:ul}).join('')}
+function go(p){cur=p;menu();document.getElementById('menu-toggle').checked=false;
+ document.querySelectorAll('.page').forEach(s=>s.classList.toggle('on',s.id==='p-'+p));
+ const sec=document.getElementById('p-'+p);let c=document.querySelector('.cartiglio');if(c)c.remove();
+ const cells=[GROUP[p]&&['Sezione',GROUP[p]],['Anno scolastico','2026-2027'],['Giornata GA','21.04.2027']].filter(Boolean);
+ sec.insertAdjacentHTML('beforebegin',`<div class="cartiglio"><h1>${sec.dataset.title}</h1><dl>${cells.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl></div>`);
+ window.scrollTo(0,0)}
+const B=[['Blocco 1','08:30–10:00'],['Pausa'],['Blocco 2','10:15–11:45'],['Pranzo'],['Blocco 3','12:45–14:15'],['Pausa'],['Blocco 4','14:30–16:00']];
+const ACT=[
+ ['Unihockey','Partite a squadre miste in palestra: bastoni e porte ci sono già.','Palestra doppia','Allievo','Ferrari Nico',0,20,13],
+ ['Rocket League','Torneo a squadre da tre giocatori, con il tabellone proiettato.','423','Allievo','Galli Tommaso',0,24,24],
+ ['Attività sul ritmo','Percussioni con oggetti di tutti i giorni, nessuna esperienza richiesta.','222','Allievo','Bernasconi Ivo',2,20,17],
+ ["Lezione sull'animazione",'Dal disegno al movimento: una breve animazione in due ore.','344','Allievo','Colombo Ilaria',2,15,6],
+ ['Pallavolo','Partite 4 contro 4, squadre fatte sul momento.','Palestra doppia','Allievo','Pedrazzi Sara',2,20,20],
+ ['Combattimento medievale','Presentazione e prova con armi da allenamento, con l\'associazione.','Giardino','Relatore','Compagnia d\'arme del Ticino',4,10,7],
+ ['Macramè e pomeriggio creativo','Macramè, uncinetto e disegno: porta quello che vuoi fare.','124','Allievo','Martini Chiara',4,14,5],
+ ['Arco','Tiro con l\'arco in sicurezza, con un istruttore.','Giardino','Docente','Prof. Lepori',4,9,8],
+ ['Giochi da tavolo','Classici e giochi nuovi: si impara a giocare sul momento.','413','Docente','Prof.ssa Rusconi',6,10,2]];
+let mine={0:0,2:3,4:6};
+function seats(i){const a=ACT[i],free=Math.max(a[6]-a[7],0),pct=Math.round(a[7]/a[6]*100),step=(100/Math.min(a[6],40)).toFixed(3);
+ return `<span class="righello" style="--pieno:${pct}%;--passo:${step}%"></span><span class="seats${free>0&&free<=3?' pochi':''}" id="seat${i}">${free>0?free+' liberi su '+a[6]:'Completo'}</span>`}
+function lista(){document.getElementById('elenco').innerHTML=ACT.map((a,i)=>{const isMine=mine[a[5]]===i,full=a[7]>=a[6];
+ return `<article class="attivita"><h2><a href="#">${a[0]}</a></h2><p>${a[1]}</p><p class="dati">Aula ${a[2]} · ${a[3]}: ${a[4]}</p>
+ <ul class="sessioni"><li><span class="quando">${B[a[5]][0]} · ${B[a[5]][1]}</span>${seats(i)}${isMine?`<form onsubmit="annulla(${i});return false"><button value="save">Annulla iscrizione</button></form>`:full?'<span></span>':`<form onsubmit="iscr(${i});return false"><button>Iscriviti</button></form>`}</li></ul></article>`}).join('')}
+function giornata(id,compact){document.getElementById(id).innerHTML=B.map((b,k)=>{if(!b[1])return `<div class="pausa"><span>${b[0]}</span></div>`;
+ const i=mine[k];const head=`<p class="ora">${b[0]} <span>${b[1]}</span></p>`;
+ if(i===undefined)return `<div class="blocco vuoto">${head}<p><a href="#" onclick="go('attivita');return false">Scegli un'attività</a></p></div>`;
+ const a=ACT[i];return `<div class="blocco">${head}<p><strong>${a[0]}</strong></p>${compact?'':`<p class="dati">Aula ${a[2]}<br>${a[4]}</p>`}</div>`}).join('')}
+function refresh(){lista();giornata('giornataHome',true);giornata('giornataProg',false);document.getElementById('nScelte').textContent=Object.keys(mine).length}
+function iscr(i){const a=ACT[i];if(mine[a[5]]!==undefined){alert('In questo blocco hai già un\'attività: annullala prima.');return}a[7]++;mine[a[5]]=i;refresh()}
+function annulla(i){ACT[i][7]--;delete mine[ACT[i][5]];refresh()}
+setInterval(()=>{const i=Math.floor(Math.random()*ACT.length),a=ACT[i];if(a[7]<a[6]&&Math.random()<.6){a[7]++;lista();const e=document.getElementById('seat'+i);if(e){e.classList.add('cambiato')}}},3500);
+setInterval(()=>{const e=document.getElementById(Math.random()<.5?'s1':'s2');if(e&&Math.random()<.3)e.textContent=+e.textContent+1},6000);
+refresh();setRole('allievo');
 </script>
 
 </body></html>
